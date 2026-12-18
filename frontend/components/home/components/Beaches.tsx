@@ -8,10 +8,10 @@ const BEACHES = [
   { name: "Turtle Beach", image: "beach-01.webp", rotation: -30, offset: 120 },
   { name: "Polhena Beach", image: "beach-02.webp", rotation: -20, offset: 55 },
   { name: "Mirissa", image: "beach-03.webp", rotation: -10, offset: 15 },
-  { name: "Beach 4", image: "beach-04.webp", rotation: 0, offset: 0 },
-  { name: "Beach 5", image: "beach-05.webp", rotation: 10, offset: 15 },
-  { name: "Beach 6", image: "beach-06.webp", rotation: 20, offset: 55 },
-  { name: "Beach 7", image: "beach-07.webp", rotation: 30, offset: 120 },
+  { name: "Madiha Beach", image: "beach-04.webp", rotation: 0, offset: 0 },
+  { name: "Weligama Beach", image: "beach-05.webp", rotation: 10, offset: 15 },
+  { name: "Jungle Beach", image: "beach-06.webp", rotation: 20, offset: 55 },
+  { name: "Hiriketiya Beach", image: "beach-07.webp", rotation: 30, offset: 120 },
 ];
 
 export function Beaches() {

@@ -9,11 +9,11 @@ import { imageProps } from "./imageProps";
 const EXPERIENCE_IMAGES = [
   {
     src: "/images/experience/experience-01.webp",
-    name: "Madiha Beach",
+    name: "Party Place - 1km",
   },
   {
     src: "/images/experience/experience-02.webp",
-    name: "Polhena Beach",
+    name: "Mirissa Whale watching",
   },
   {
     src: "/images/experience/experience-03.webp",
@@ -21,15 +21,15 @@ const EXPERIENCE_IMAGES = [
   },
   {
     src: "/images/experience/experience-04.webp",
-    name: "Mirissa",
+    name: "Local Area",
   },
   {
     src: "/images/experience/experience-05.webp",
-    name: "Weligama",
+    name: "Weligama ",
   },
   {
     src: "/images/experience/experience-06.webp",
-    name: "Turtle Beach",
+    name: "Weligama Surf Beach",
   },
   {
     src: "/images/experience/experience-07.webp",
