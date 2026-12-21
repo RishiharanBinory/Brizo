@@ -1,36 +1,104 @@
+
 "use client";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AirVent, ArrowRight, ChevronDown, Trees, Waves, Wifi } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  UserRound,
+} from "lucide-react";
+
 import { SnorkelMask } from "./Doodles";
 import { BOOKING_URL } from "./booking";
 
+// Room information
 const ROOMS = [
-  { name: "Olive Suite", price: 90, sleeps: 2, img: "/images/rooms/room-01.webp", pos: "20% 50%", description: "A quiet garden-level suite with whitewashed walls, olive-wood details and a shaded reading nook." },
-  { name: "Almond Suite", price: 110, sleeps: 2, img: "/images/rooms/room-02.webp", pos: "70% 50%", description: "Soft linen and arched windows that open onto the almond tree courtyard, a calm base for beach days." },
-  { name: "Trullo Suite", price: 120, sleeps: 2, img: "/images/rooms/room-03.webp", pos: "85% 40%", description: "A vaulted stone ceiling keeps it cool through the afternoon, with a deep tub for after the sea." },
-  { name: "Villa Mandorla", price: 180, sleeps: 4, img: "/images/rooms/room-4.webp", pos: "40% 60%", description: "Two bedrooms around a private patio, made for families who want space and their own morning coffee spot." },
-  { name: "Villa Carrubo", price: 200, sleeps: 4, img: "/images/rooms/room-5.webp", pos: "50% 50%", description: "A spacious villa with natural light, garden views and thoughtful details for a relaxed island stay." },
+  {
+    id: 1,
+    name: "Duplex Black Room",
+    price: 20000,
+    sleeps: 2,
+    img: "/images/rooms/room-01.webp",
+    pos: "20% 50%",
+    description:
+      "Black themed two floor room with one double bed, attached bathroom, balcony and swimming pool view. Suitable for solo, double or couple travelers.",
+  },
+  {
+    id: 2,
+    name: "Captain Suite Family Room",
+    price: 40000,
+    sleeps: 4,
+    img: "/images/rooms/room-02.webp",
+    pos: "70% 50%",
+    description:
+      "Spacious family suite featuring two double beds, private bathroom, air conditioning, and comfortable accommodation for up to four adults.",
+  },
+  {
+    id: 3,
+    name: "Duplex Twin Room",
+    price: 16000,
+    sleeps: 2,
+    img: "/images/rooms/room-03.webp",
+    pos: "85% 40%",
+    description:
+      "Two floor room with two single beds, attached bathroom, balcony and swimming pool view. Suitable for solo travellers or two people.",
+  },
+  {
+    id: 4,
+    name: "Courtyard Room",
+    price: 30000,
+    sleeps: 2,
+    img: "/images/rooms/room-04.webp",
+    pos: "40% 60%",
+    description:
+      "Spacious ground floor room with attached bathroom and a private courtyard garden. Suitable for solo, double or couple travellers.",
+  },
+  {
+    id: 5,
+    name: "Budget Twin Room (Non AC)",
+    price: 10000,
+    sleeps: 2,
+    img: "/images/rooms/room-05.webp",
+    pos: "50% 50%",
+    description:
+      "Room with two single beds, attached bathroom and balcony. Air conditioning is not included in this room. Suitable for solo travellers or two people who enjoy the natural tropical breeze.",
+  },
+  {
+    id: 6,
+    name: "Duplex Blue Room",
+    price: 20000,
+    sleeps: 2,
+    img: "/images/rooms/room-06.webp",
+    pos: "40% 60%",
+    description:
+      "Blue themed two floor room with one double bed, attached bathroom, balcony and swimming pool view. Suitable for solo, double or couple travelers.",
+  },
+  {
+    id: 7,
+    name: "Budget Connecting Room (Non AC)",
+    price: 20000,
+    sleeps: 4,
+    img: "/images/rooms/room-07.webp",
+    pos: "40% 60%",
+    description:
+      "Two double rooms interconnected with a door lockable from both sides. Each rooms has an attached toilet. Cool air conditioning is not included in these rooms. Suitable for group or family travellers that enjoy the natural tropical breeze..",
+  },
 ];
 
 type Room = (typeof ROOMS)[number];
 
-const FEATURES = [
-  { Icon: Wifi, label: "Wi-Fi" },
-  { Icon: AirVent, label: "A/C" },
-  { Icon: Trees, label: "Private terrace" },
-  { Icon: Waves, label: "Pool access" },
-];
+const PRICING_PERIOD = "(October 2026 – January 2027)";
 
-// Image + details of one room. Used in the dropdown (mobile) and the side card (desktop).
+// Individual room details
 function RoomDetails({ room }: { room: Room }) {
   return (
     <>
+      {/* Room image */}
       <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.img
-            key={room.name}
+            key={room.id}
             src={room.img}
             alt={`${room.name} interior`}
             className="absolute inset-0 h-full w-full object-cover"
@@ -43,26 +111,63 @@ function RoomDetails({ room }: { room: Room }) {
         </AnimatePresence>
       </div>
 
+      {/* Room details */}
       <div className="p-5 md:p-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h3 className="font-display text-[28px] leading-tight md:text-[38px]">{room.name}</h3>
-          <p className="text-[14px] tabular-nums text-navy/70">
-            <span className="font-semibold text-navy">USD {room.price}</span> / night · Sleeps {room.sleeps}
-          </p>
-        </div>
-        <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.65] text-navy/75">{room.description}</p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
 
-        <div className="mt-6 flex flex-col gap-6 border-t border-navy/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <ul className="grid grid-cols-4 gap-4 sm:gap-6">
-            {FEATURES.map(({ Icon, label }) => (
-              <li key={label} className="flex flex-col items-center gap-1.5 text-center sm:items-start sm:text-left">
-                <Icon size={20} strokeWidth={1.6} className="text-navy" />
-                <span className="whitespace-nowrap text-[12px] text-navy/70">{label}</span>
-              </li>
-            ))}
-          </ul>
+          {/* Room name */}
+          <h3 className="font-display text-[28px] leading-tight md:text-[38px]">
+            {room.name}
+          </h3>
+
+          {/* Guest capacity */}
+          <div
+            className="flex items-center gap-2 text-navy"
+            aria-label={`Capacity: ${room.sleeps} guests`}
+          >
+            <UserRound
+              size={22}
+              strokeWidth={1.6}
+            />
+
+            <span className="text-[16px] font-medium">
+              {room.sleeps}
+            </span>
+          </div>
+        </div>
+
+        {/* Room description */}
+        <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.65] text-navy/75">
+          {room.description}
+        </p>
+
+        {/* Room price and booking */}
+        <div className="mt-6 flex flex-col gap-5 border-t border-navy/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+
+          {/* Price and pricing period */}
+          <div>
+            <p className="text-navy">
+              <span className="text-[24px] font-semibold tabular-nums">
+                LKR {room.price.toLocaleString("en-LK")}
+              </span>
+
+              <span className="ml-1 text-[14px] font-normal text-navy/60">
+                / night
+              </span>
+            </p>
+
+            <p className="mt-1 text-[13px] italic text-navy/60">
+              {PRICING_PERIOD}
+            </p>
+          </div>
+
+          {/* Booking button */}
           <a
-            href={BOOKING_URL === "#rooms" ? "#contact" : BOOKING_URL}
+            href={
+              BOOKING_URL === "#rooms"
+                ? "#contact"
+                : BOOKING_URL
+            }
             className="whitespace-nowrap rounded-full bg-navy px-6 py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-navy-deep"
           >
             View Room Details
@@ -73,78 +178,149 @@ function RoomDetails({ room }: { room: Room }) {
   );
 }
 
+// Main Rooms section
 export default function Rooms() {
-  // Desktop: the room shown in the side card (always one selected).
-  const [selected, setSelected] = useState(ROOMS[ROOMS.length - 1].name);
-  // Mobile: the room whose dropdown is open (none at first, tap again to close).
-  const [open, setOpen] = useState<string | null>(null);
 
-  const room = ROOMS.find((r) => r.name === selected) ?? ROOMS[ROOMS.length - 1];
+  // Selected room on desktop
+  const [selected, setSelected] = useState<number>(
+    ROOMS[ROOMS.length - 1].id
+  );
 
-  function handleClick(name: string) {
-    setSelected(name);
-    setOpen(open === name ? null : name);
+  // Open dropdown on mobile
+  const [open, setOpen] = useState<number | null>(null);
+
+  const room =
+    ROOMS.find((r) => r.id === selected) ??
+    ROOMS[ROOMS.length - 1];
+
+  // Handle room selection
+  function handleClick(id: number) {
+    setSelected(id);
+
+    setOpen((previous) =>
+      previous === id ? null : id
+    );
   }
 
   return (
-    <section id="rooms" className="relative bg-sand px-5 py-20 md:px-10 md:py-28">
+    <section
+      id="rooms"
+      className="relative bg-sand px-5 py-20 md:px-10 md:py-28"
+    >
       <div className="mx-auto max-w-6xl">
+
+        {/* Section heading */}
         <div className="relative flex items-end justify-between gap-6">
           <h2 className="font-display text-[38px] leading-[1.08] md:text-[56px]">
             Our aesthetically
             <br className="hidden sm:block" /> designed rooms
           </h2>
+
           <SnorkelMask className="hidden h-20 w-24 shrink-0 -rotate-6 text-navy sm:block md:h-24 md:w-28" />
         </div>
 
+        {/* Rooms layout */}
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
-          {/* Room list: rows with a dropdown on mobile */}
+
+          {/* Left-side room list */}
           <ul className="lg:col-span-5">
             {ROOMS.map((r) => {
-              const isOpen = open === r.name; // mobile
-              const isSelected = selected === r.name; // desktop
+              const isOpen = open === r.id;
+              const isSelected = selected === r.id;
+
               return (
-                <li key={r.name} className="border-b border-navy/12 first:border-t">
+                <li
+                  key={r.id}
+                  className="border-b border-navy/12 first:border-t"
+                >
                   <button
-                    onClick={() => handleClick(r.name)}
+                    type="button"
+                    onClick={() => handleClick(r.id)}
                     aria-expanded={isOpen}
                     aria-pressed={isSelected}
                     className={`flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-navy ${
-                      isOpen ? "text-navy" : "text-navy/55"
-                    } ${isSelected ? "lg:text-navy" : "lg:text-navy/55"}`}
+                      isOpen
+                        ? "text-navy"
+                        : "text-navy/55"
+                    } ${
+                      isSelected
+                        ? "lg:text-navy"
+                        : "lg:text-navy/55"
+                    }`}
                   >
+
+                    {/* Room name and capacity */}
                     <span className="min-w-0">
-                      <span className="block font-display text-[26px] leading-tight md:text-[30px]">{r.name}</span>
-                      <span className="mt-1 block text-[13px] text-navy/60">Sleeps {r.sleeps}</span>
+                      <span className="block font-display text-[26px] leading-tight md:text-[30px]">
+                        {r.name}
+                      </span>
+
+                      <span
+                        className="mt-2 flex items-center gap-1.5 text-[14px] text-navy/60"
+                        aria-label={`Capacity: ${r.sleeps} guests`}
+                      >
+                        <UserRound
+                          size={16}
+                          strokeWidth={1.6}
+                        />
+
+                        {r.sleeps}
+                      </span>
                     </span>
+
+                    {/* Price and arrows */}
                     <span className="flex shrink-0 items-center gap-3">
                       <span className="whitespace-nowrap text-[14px] font-semibold tabular-nums">
-                        USD {r.price} <span className="font-normal text-navy/60">/ night</span>
+                        LKR {r.price.toLocaleString("en-LK")}{" "}
+
+                        <span className="font-normal text-navy/60">
+                          / night
+                        </span>
                       </span>
-                      {/* Mobile: chevron that flips when open */}
+
+                      {/* Mobile dropdown arrow */}
                       <ChevronDown
                         size={18}
-                        className={`transition-transform duration-300 lg:hidden ${isOpen ? "rotate-180" : ""}`}
+                        className={`transition-transform duration-300 lg:hidden ${
+                          isOpen
+                            ? "rotate-180"
+                            : ""
+                        }`}
                       />
-                      {/* Desktop: arrow on the selected room */}
+
+                      {/* Desktop selection arrow */}
                       <ArrowRight
                         size={16}
                         className={`hidden transition duration-200 lg:block ${
-                          isSelected ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0"
+                          isSelected
+                            ? "translate-x-0 opacity-100"
+                            : "-translate-x-1 opacity-0"
                         }`}
                       />
                     </span>
                   </button>
 
-                  {/* Mobile dropdown */}
+                  {/* Mobile room dropdown */}
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
-                        key="panel"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        key={`panel-${r.id}`}
+                        initial={{
+                          height: 0,
+                          opacity: 0,
+                        }}
+                        animate={{
+                          height: "auto",
+                          opacity: 1,
+                        }}
+                        exit={{
+                          height: 0,
+                          opacity: 0,
+                        }}
+                        transition={{
+                          duration: 0.3,
+                          ease: "easeInOut",
+                        }}
                         className="overflow-hidden lg:hidden"
                       >
                         <div className="mb-5 overflow-hidden rounded-[24px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8">
@@ -158,7 +334,7 @@ export default function Rooms() {
             })}
           </ul>
 
-          {/* Desktop side card */}
+          {/* Desktop room preview */}
           <article className="hidden overflow-hidden rounded-[28px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8 lg:col-span-7 lg:block">
             <RoomDetails room={room} />
           </article>
