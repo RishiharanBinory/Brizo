@@ -90,3 +90,141 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ========================================
+   GLOBAL ANIMATED CTA BUTTON
+======================================== */
+
+.animated-button {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background-color: #14284a;
+  color: #ffffff;
+
+  border: 1px solid #14284a;
+  border-radius: 9999px;
+
+  padding: 14px 30px;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* Hover appearance */
+
+.animated-button:not(:disabled):hover,
+.animated-button:focus-visible {
+  background-color: #ffffff;
+  color: #14284a;
+  border-color: #14284a;
+
+  transform: translateY(-3px);
+}
+
+/* Text animation container */
+
+.animated-button-window {
+  display: block;
+  overflow: hidden;
+
+  height: 1.3em;
+  line-height: 1.3em;
+}
+
+/* Moving text */
+
+.animated-button-track {
+  display: flex;
+  flex-direction: column;
+
+  transition: transform 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animated-button-track > span {
+  display: block;
+  flex-shrink: 0;
+
+  height: 1.3em;
+  line-height: 1.3em;
+
+  text-align: center;
+}
+
+/* Upward text flip */
+
+.animated-button:not(:disabled):hover
+  .animated-button-track,
+.animated-button:focus-visible
+  .animated-button-track {
+  transform: translateY(-50%);
+}
+
+/* Icon animation */
+
+.animated-button-icon {
+  display: inline-flex;
+  align-items: center;
+
+  transition: transform 0.35s ease;
+}
+
+.animated-button:not(:disabled):hover
+  .animated-button-icon {
+  transform: translate(2px, -2px);
+}
+
+/* Keyboard accessibility */
+
+.animated-button:focus-visible {
+  outline: 2px solid #31aab7;
+  outline-offset: 4px;
+}
+
+/* Disabled buttons */
+
+.animated-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-button,
+  .animated-button-track,
+  .animated-button-icon {
+    transition: none;
+  }
+
+  .animated-button:hover,
+  .animated-button:focus-visible,
+  .animated-button:hover .animated-button-track,
+  .animated-button:focus-visible .animated-button-track,
+  .animated-button:hover .animated-button-icon {
+    transform: none;
+  }
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

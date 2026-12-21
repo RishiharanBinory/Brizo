@@ -11,6 +11,7 @@ import {
 
 import { SnorkelMask } from "./Doodles";
 import { BOOKING_URL } from "./booking";
+import { AnimatedLink } from "./AnimatedButton";
 
 // Room information
 const ROOMS = [
@@ -162,16 +163,15 @@ function RoomDetails({ room }: { room: Room }) {
           </div>
 
           {/* Booking button */}
-          <a
-            href={
-              BOOKING_URL === "#rooms"
-                ? "#contact"
-                : BOOKING_URL
-            }
-            className="whitespace-nowrap rounded-full bg-navy px-6 py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-navy-deep"
-          >
-            View Room Details
-          </a>
+          {/* Animated booking button */}
+            <AnimatedLink
+              href={
+                BOOKING_URL === "#rooms"
+                  ? "#contact"
+                  : BOOKING_URL
+              }
+              label="View Room Details"
+            />
         </div>
       </div>
     </>

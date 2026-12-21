@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PalmIsland, Starfish } from "./Doodles";
+import { AnimatedLink } from "./AnimatedButton";
 
 const STATS = [
   { value: "7", label: "Bedrooms" },
@@ -35,14 +36,12 @@ export default function About() {
         </dl>
       </div>
 
-      <div className="mt-10 flex justify-center md:mt-12">
-        <Link
-          href="/about"
-          className="inline-flex items-center justify-center rounded-full border border-navy bg-navy px-8 py-3.5 text-[15px] font-medium text-white transition-all duration-300 hover:bg-transparent hover:text-navy"
-        >
-          Our Story
-        </Link>
-      </div>
+     <div className="mt-10 flex justify-center md:mt-12">
+      <AnimatedLink
+        href="/about"
+        label="Our Story"
+      />
+    </div>
     </section>
   );
 }

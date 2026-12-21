@@ -1,4 +1,5 @@
 import { BOOKING_URL } from "./booking";
+import { AnimatedLink } from "./AnimatedButton";
 
 export default function Hero() {
   return (
@@ -31,20 +32,26 @@ export default function Hero() {
 />
 
       <div className="relative mx-auto w-full max-w-4xl px-5 pt-30 text-center text-white md:pt-40">
-        <h1 className="font-display text-[36px] leading-[1.04] tracking-[-0.01em] sm:text-[60px] md:text-[68px]">
-          A boutique hotel near <span className="italic">Matara</span>, Polhena beach
-        </h1>
-        <p className="mx-auto mt-5 max-w-[65ch] text-[14px] leading-[1.65] text-white/90 md:text-[18px]">
-          Find an island stay with elegantly curated rooms, a swim-friendly pool and the sea just a short walk away.
-          Ideal for a relaxed beach escape in Matara, near Polhena Beach.
-        </p>
-        <a
-          href={BOOKING_URL}
-          className="mt-8 inline-flex items-center rounded-full bg-white px-8 py-3.5 text-[15px] font-semibold text-navy shadow-[0_8px_24px_rgba(12,28,54,0.25)] transition hover:bg-cream active:scale-[0.98]"
-        >
-          Book Now
-        </a>
-      </div>
+
+      <h1 className="font-display text-[36px] leading-[1.04] tracking-[-0.01em] sm:text-[60px] md:text-[68px]">
+        A boutique hotel near{" "}
+        <span className="italic">Matara</span>, Polhena beach
+      </h1>
+
+      <p className="mx-auto mt-5 max-w-[65ch] text-[14px] leading-[1.65] text-white/90 md:text-[18px]">
+        Find an island stay with elegantly curated rooms, a
+        swim-friendly pool and the sea just a short walk away.
+        Ideal for a relaxed beach escape in Matara, near Polhena Beach.
+      </p>
+
+      {/* Animated Book Now button */}
+      <AnimatedLink
+        href={BOOKING_URL}
+        label="Book Now"
+        className="mt-8 inline-flex shadow-[0_8px_24px_rgba(12,28,54,0.25)]"
+      />
+
+</div>
     </section>
   );
 }
