@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -112,8 +111,9 @@ function RoomDetails({ room }: { room: Room }) {
         </AnimatePresence>
       </div>
 
-      {/* Room details */}
-      <div className="p-5 md:p-8">
+      {/* Room details - Reduced bottom padding */}
+      <div className="p-5 pb-4 md:p-8 md:pb-6">
+
         <div className="flex flex-wrap items-center justify-between gap-4">
 
           {/* Room name */}
@@ -162,16 +162,15 @@ function RoomDetails({ room }: { room: Room }) {
             </p>
           </div>
 
-          {/* Booking button */}
           {/* Animated booking button */}
-            <AnimatedLink
-              href={
-                BOOKING_URL === "#rooms"
-                  ? "#contact"
-                  : BOOKING_URL
-              }
-              label="View Room Details"
-            />
+          <AnimatedLink
+            href={
+              BOOKING_URL === "#rooms"
+                ? "#contact"
+                : BOOKING_URL
+            }
+            label="View Room Details"
+          />
         </div>
       </div>
     </>
@@ -211,6 +210,7 @@ export default function Rooms() {
 
         {/* Section heading */}
         <div className="relative flex items-end justify-between gap-6">
+
           <h2 className="font-display text-[38px] leading-[1.08] md:text-[56px]">
             Our aesthetically
             <br className="hidden sm:block" /> designed rooms
@@ -270,6 +270,7 @@ export default function Rooms() {
 
                     {/* Price and arrows */}
                     <span className="flex shrink-0 items-center gap-3">
+
                       <span className="whitespace-nowrap text-[14px] font-semibold tabular-nums">
                         LKR {r.price.toLocaleString("en-LK")}{" "}
 
@@ -324,7 +325,9 @@ export default function Rooms() {
                         className="overflow-hidden lg:hidden"
                       >
                         <div className="mb-5 overflow-hidden rounded-[24px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8">
+
                           <RoomDetails room={r} />
+
                         </div>
                       </motion.div>
                     )}
@@ -334,9 +337,11 @@ export default function Rooms() {
             })}
           </ul>
 
-          {/* Desktop room preview */}
-          <article className="hidden overflow-hidden rounded-[28px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8 lg:col-span-7 lg:block">
+          {/* Desktop room preview - Automatically adjusts height */}
+          <article className="hidden self-start overflow-hidden rounded-[28px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8 lg:col-span-7 lg:block">
+
             <RoomDetails room={room} />
+
           </article>
         </div>
       </div>
