@@ -50,12 +50,15 @@ export default function ContactPage() {
 
       {/* Back to homepage */}
       <div className="mx-auto max-w-6xl px-5 pt-8 md:px-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-[15px] font-medium transition-colors hover:text-[#31AAB7]"
+       <Link
+        href="/"
+        className="group inline-flex items-center gap-3 rounded-full border border-navy bg-transparent px-6 py-3 text-[15px] font-semibold text-navy transition-all duration-300 hover:bg-navy hover:text-white"
         >
-          <ArrowLeft size={18} />
-          Back to Home
+        <ArrowLeft
+            size={20}
+            className="transition-transform duration-300 group-hover:-translate-x-1"
+        />
+        Back to Home
         </Link>
       </div>
 

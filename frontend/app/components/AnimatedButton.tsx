@@ -1,9 +1,9 @@
-
 import Link from "next/link";
 import type {
   ReactNode,
   ComponentProps,
   ButtonHTMLAttributes,
+  AnchorHTMLAttributes,
 } from "react";
 
 type CommonProps = {
@@ -23,11 +23,11 @@ function AnimatedLabel({ label }: { label: string }) {
   );
 }
 
-// Link button properties
+// Next.js link properties
 type AnimatedLinkProps = CommonProps &
   Omit<ComponentProps<typeof Link>, "children">;
 
-// For navigation and booking links
+// For navigation between pages
 export function AnimatedLink({
   label,
   icon,
@@ -42,7 +42,10 @@ export function AnimatedLink({
       <AnimatedLabel label={label} />
 
       {icon && (
-        <span className="animated-button-icon" aria-hidden="true">
+        <span
+          className="animated-button-icon"
+          aria-hidden="true"
+        >
           {icon}
         </span>
       )}
@@ -50,9 +53,45 @@ export function AnimatedLink({
   );
 }
 
+// Native anchor properties
+type AnimatedAnchorProps = CommonProps &
+  Omit<
+    AnchorHTMLAttributes<HTMLAnchorElement>,
+    "children"
+  >;
+
+// For scrolling to sections and external links
+export function AnimatedAnchor({
+  label,
+  icon,
+  className = "inline-flex",
+  ...props
+}: AnimatedAnchorProps) {
+  return (
+    <a
+      {...props}
+      className={`animated-button ${className}`}
+    >
+      <AnimatedLabel label={label} />
+
+      {icon && (
+        <span
+          className="animated-button-icon"
+          aria-hidden="true"
+        >
+          {icon}
+        </span>
+      )}
+    </a>
+  );
+}
+
 // Standard button properties
 type AnimatedButtonProps = CommonProps &
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">;
+  Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    "children"
+  >;
 
 // For submitting forms and button actions
 export function AnimatedButton({
@@ -71,7 +110,10 @@ export function AnimatedButton({
       <AnimatedLabel label={label} />
 
       {icon && (
-        <span className="animated-button-icon" aria-hidden="true">
+        <span
+          className="animated-button-icon"
+          aria-hidden="true"
+        >
           {icon}
         </span>
       )}

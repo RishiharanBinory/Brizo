@@ -21,10 +21,9 @@ export default function ContactSection() {
           className="object-cover object-center"
         />
 
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/35" />
-
-        {/* Centred content */}
+        {/* Dark background overlay */}
+     <div className="pointer-events-none absolute inset-0 bg-black/50" />
+         {/* Centred content */}
         <div className="relative z-10 mx-auto max-w-3xl text-center text-white">
 
           <h2 className="font-display text-[40px] leading-[1.1] [text-shadow:0_2px_12px_rgba(0,0,0,0.4)] sm:text-[56px] md:text-[72px]">

@@ -81,18 +81,17 @@ export default function FAQSection() {
     id="faq"
     className="scroll-mt-24 bg-white px-5 pb-16 pt-4 md:px-10 md:pb-24 md:pt-6"
   >
-    {/* Beach image divider */}
-    <div className="mx-auto mb-10 max-w-9xl overflow-hidden rounded-[20px] md:mb-14 md:rounded-[28px]">
-    <Image
-        src="/images/divider/brizo-shoreline-banner.webp"
-        alt="BRIZO naturally written in the sand beside the ocean"
-        width={2400}
-        height={480}
-        sizes="(max-width: 1280px) 100vw, 1280px"
-        className="block h-auto w-full object-cover"
-    />
-    </div>
-
+   {/* Beach image divider */}
+        <div className="mx-auto -mt-8 mb-10 max-w-7xl overflow-hidden rounded-[20px] md:mt-0 md:mb-14 md:rounded-[28px]">
+        <Image
+            src="/images/divider/brizo-shoreline-banner.webp"
+            alt="BRIZO naturally written in the sand beside the ocean"
+            width={2400}
+            height={480}
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="block h-[180px] w-full object-cover object-[60%_center] sm:h-auto"
+        />
+        </div>
     <div className="mx-auto max-w-5xl">
 
      {/* Section heading */}

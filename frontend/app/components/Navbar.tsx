@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,8 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { BOOKING_URL } from "./booking";
-import { AnimatedLink } from "./AnimatedButton";
+import { AnimatedAnchor } from "./AnimatedButton";
 
 const LINKS = [
   { label: "Rooms", href: "/#rooms" },
@@ -18,8 +16,9 @@ const LINKS = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-export default function Navbar() {
+const ROOMS_URL = "/#rooms";
 
+export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState("");
@@ -94,7 +93,6 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8 lg:gap-5">
 
         {/* Logo and hotel name */}
@@ -103,7 +101,6 @@ export default function Navbar() {
           onClick={() => handleNavigation("/")}
           className="flex min-w-0 items-center gap-3"
         >
-
           <Image
             src="/images/logo/logo.png"
             alt="Brizo Paradiso Hotel"
@@ -121,7 +118,6 @@ export default function Navbar() {
                 : "text-white [text-shadow:0_2px_5px_rgba(0,0,0,0.6)]"
             }`}
           >
-
             <span className="text-[16px] font-semibold leading-tight sm:text-[19px] lg:text-[22px]">
               Brizo Paradiso Hotel
             </span>
@@ -129,9 +125,7 @@ export default function Navbar() {
             <span className="mt-1 text-[11px] font-medium leading-tight sm:text-[12px] lg:text-[14px]">
               Polhena Beach, Sri Lanka
             </span>
-
           </div>
-
         </Link>
 
         {/* Desktop navigation links */}
@@ -142,7 +136,6 @@ export default function Navbar() {
               : "text-white"
           }`}
         >
-
           {LINKS.map((link) => {
             const isActive = activeLink === link.href;
 
@@ -150,7 +143,9 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => handleNavigation(link.href)}
+                onClick={() =>
+                  handleNavigation(link.href)
+                }
                 aria-current={
                   isActive
                     ? link.href === "/contact"
@@ -160,11 +155,8 @@ export default function Navbar() {
                 }
                 className="group relative whitespace-nowrap py-2"
               >
-
                 {/* Navigation label */}
-                <span>
-                  {link.label}
-                </span>
+                <span>{link.label}</span>
 
                 {/* Animated underline */}
                 <span
@@ -179,20 +171,25 @@ export default function Navbar() {
                       : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
                   }`}
                 />
-
               </Link>
             );
           })}
-
         </nav>
 
         {/* Book Now and mobile menu */}
         <div className="flex shrink-0 items-center gap-3">
 
-          {/* Animated Book Now button */}
-          <AnimatedLink
-            href={BOOKING_URL}
+          {/* Desktop animated Book Now button */}
+          <AnimatedAnchor
+            href={
+              pathname === "/"
+                ? "#rooms"
+                : ROOMS_URL
+            }
             label="Book Now"
+            onClick={() =>
+              handleNavigation(ROOMS_URL)
+            }
             className="hidden sm:inline-flex"
           />
 
@@ -213,15 +210,12 @@ export default function Navbar() {
                 : "bg-white/15 text-white backdrop-blur"
             }`}
           >
-
             {open ? (
               <X size={22} />
             ) : (
               <Menu size={22} />
             )}
-
           </button>
-
         </div>
       </div>
 
@@ -231,7 +225,6 @@ export default function Navbar() {
           id="mobile-navigation"
           className="mx-5 mb-4 rounded-2xl bg-white p-4 shadow-lg xl:hidden"
         >
-
           {LINKS.map((link) => {
             const isActive = activeLink === link.href;
 
@@ -251,7 +244,6 @@ export default function Navbar() {
                 }
                 className="group block rounded-lg px-3 py-3 text-[16px] font-medium text-navy transition-colors hover:bg-cream"
               >
-
                 <span className="relative inline-block pb-1">
 
                   {link.label}
@@ -265,24 +257,26 @@ export default function Navbar() {
                         : "scale-x-0 group-hover:scale-x-100"
                     }`}
                   />
-
                 </span>
-
               </Link>
             );
           })}
 
           {/* Mobile animated Book Now button */}
-          <AnimatedLink
-            href={BOOKING_URL}
+          <AnimatedAnchor
+            href={
+              pathname === "/"
+                ? "#rooms"
+                : ROOMS_URL
+            }
             label="Book Now"
-            onClick={() => setOpen(false)}
+            onClick={() =>
+              handleNavigation(ROOMS_URL)
+            }
             className="mt-3 flex w-full"
           />
-
         </nav>
       )}
-
     </header>
   );
 }
