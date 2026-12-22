@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import Navbar from "../../components/Navbar";
+
 import { AnimatedLink } from "../../components/AnimatedButton";
 
 export const metadata: Metadata = {
@@ -30,8 +30,7 @@ const FACILITIES = [
 export default function WinterStayPage() {
   return (
     <main className="min-h-screen bg-sand font-body text-navy">
-      <Navbar />
-
+      
       <section className="px-5 pb-16 pt-28 sm:px-8 md:px-10 md:pb-24 md:pt-32">
         <div className="mx-auto max-w-6xl">
 

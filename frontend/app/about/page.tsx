@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
-import Navbar from "../components/Navbar";
+
 import { AnimatedLink } from "../components/AnimatedButton";
 import { BOOKING_URL } from "../components/booking";
 
@@ -92,7 +92,6 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-sand font-body text-navy">
 
-      <Navbar />
 
       {/* Our Story - Introduction */}
       <section className="px-5 pb-12 pt-24 sm:px-10 md:pb-14 md:pt-28 lg:px-10">
@@ -318,39 +317,25 @@ export default function AboutPage() {
 
       </section>
 
-      {/* Closing statement and booking */}
-      <section className="bg-navy px-5 py-14 text-white md:py-20">
+            {/* Closing statement and booking */}
+      <section className="bg-sand px-5 py-12 text-navy md:px-10 md:py-16">
+        <div className="mx-auto max-w-4xl text-center">
 
-        <div className="mx-auto max-w-3xl text-center">
-
-          <p className="font-display text-[30px] leading-[1.25] sm:text-[36px] md:text-[44px]">
-            Experience the warmth of Sri Lankan hospitality
-            in a serene, locally-rooted environment where
-            every detail is crafted with care.
+          <p className="font-display text-[28px] leading-[1.3] sm:text-[34px] md:text-[40px]">
+            Experience the warmth of Sri Lankan hospitality in a serene,
+            locally-rooted environment where every detail is crafted
+            with care.
           </p>
 
-          <AnimatedLink
-            href={bookingHref}
-            label="Book Now"
-            className="mt-8 inline-flex border-white!"
-          />
+          <div className="mt-7 flex justify-center md:mt-8">
+            <AnimatedLink
+              href={bookingHref}
+              label="Book Now"
+            />
+          </div>
 
         </div>
-
       </section>
-
-      {/* Footer */}
-      <footer className="px-5 py-6 text-[14px] text-navy/70 sm:px-8 lg:px-10">
-
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 sm:flex-row">
-
-          <span>Brizo Paradiso Hotel</span>
-
-          <span>Near Madiha and Polhena beaches</span>
-
-        </div>
-
-      </footer>
 
     </main>
   );

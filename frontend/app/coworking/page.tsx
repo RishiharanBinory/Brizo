@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BedDouble, Laptop } from "lucide-react";
 
-import Navbar from "../components/Navbar";
+
 import { AnimatedLink } from "../components/AnimatedButton";
 
 export const metadata: Metadata = {
@@ -26,8 +26,6 @@ export default function CoworkingPage() {
     <main className="min-h-screen bg-sand font-body text-navy">
 
       {/* Navbar */}
-      <Navbar />
-
       <section className="px-5 pb-16 pt-28 md:px-10 md:pb-20 md:pt-36">
 
         <div className="mx-auto max-w-6xl">

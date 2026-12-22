@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 
-import Navbar from "../components/Navbar";
 import { AnimatedLink } from "../components/AnimatedButton";
 
 export const metadata: Metadata = {
@@ -44,8 +43,7 @@ export default function EventsOffersPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-sand font-body text-navy">
 
-      <Navbar />
-
+    
       {/* Hero image */}
       <section className="pt-[77px] sm:pt-[82px] md:pt-[92px]">
 

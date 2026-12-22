@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import Navbar from "../components/Navbar";
+
 
 const HOTEL_EMAIL = "hola@brizoparadiso.lk";
 
@@ -47,7 +47,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-sand text-navy">
 
-      <Navbar />
+      
 
       {/* Main contact page */}
       <div className="relative isolate overflow-hidden">
@@ -67,7 +67,7 @@ export default function ContactPage() {
           alt=""
           aria-hidden="true"
           draggable={false}
-          className="pointer-events-none absolute bottom-10 right-3 hidden w-[clamp(72px,calc(50vw_-_564px),180px)] select-none object-contain mix-blend-multiply xl:block"
+          className="pointer-events-none absolute bottom-[-15] right-3 hidden w-[clamp(72px,calc(50vw_-_564px),180px)] select-none object-contain mix-blend-multiply xl:block"
         />
 
         {/* Page heading */}
