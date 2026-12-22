@@ -176,27 +176,28 @@ export default function Nearby() {
             />
           </motion.div>
 
-          {/* Centre hotel image */}
-          <div className="absolute left-1/2 top-1/2 aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2">
+         {/* Centre hotel image */}
+        <div className="absolute left-1/2 top-1/2 aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2">
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="group h-full w-full overflow-hidden rounded-full bg-[#d5e3df]"
-            >
-              <img
-                src="/images/experience/experience-centre.webp"
-                alt="Brizo Paradiso Hotel"
-                className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
-              />
-            </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="group flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#d5e3df]"
+          >
+            <img
+              src="/images/experience/experience-centre.webp"
+              alt="Brizo Paradiso Hotel"
+              className="h-[65%] w-[65%] object-contain transition-transform duration-700 motion-safe:group-hover:scale-105"
+            />
+          </motion.div>
 
-            <p className="mt-4 text-center font-display text-3xl text-black">
-              Brizo Paradiso
-            </p>
-          </div>
+          <p className="mt-4 text-center font-display text-3xl text-black">
+            Brizo Paradiso
+          </p>
+
+        </div>
 
           {/* Nearby location circles */}
           {PLACES.map((place, index) => {

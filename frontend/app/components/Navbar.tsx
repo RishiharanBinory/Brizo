@@ -10,10 +10,10 @@ import { AnimatedAnchor } from "./AnimatedButton";
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "Rooms", href: "/#rooms" },
-  { label: "About", href: "/#about" },
-  //{ label: "Amenities", href: "/#amenities" },
-  { label: "Beaches", href: "/#beaches" },
+  {label: "Our Story",href: "/about"},
+  {label: "Activites",href: "/#nearby"},
   { label: "FAQ", href: "/#faq" },
+  {label: "Offers", href:"/events-offers"},
   { label: "Contact Us", href: "/contact" },
 ];
 
