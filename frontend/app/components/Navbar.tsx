@@ -8,9 +8,10 @@ import { Menu, X } from "lucide-react";
 import { AnimatedAnchor } from "./AnimatedButton";
 
 const LINKS = [
+  { label: "Home", href: "/" },
   { label: "Rooms", href: "/#rooms" },
   { label: "About", href: "/#about" },
-  { label: "Amenities", href: "/#amenities" },
+  //{ label: "Amenities", href: "/#amenities" },
   { label: "Beaches", href: "/#beaches" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact Us", href: "/contact" },

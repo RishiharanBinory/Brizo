@@ -77,23 +77,29 @@ export default function FAQSection() {
   }
 
   return (
-  <section
-    id="faq"
-    className="scroll-mt-24 bg-white px-5 pb-16 pt-4 md:px-10 md:pb-24 md:pt-6"
-  >
-   {/* Beach image divider */}
-        <div className="mx-auto -mt-8 mb-10 max-w-7xl overflow-hidden rounded-[20px] md:mt-0 md:mb-14 md:rounded-[28px]">
-        <Image
-            src="/images/divider/brizo-shoreline-banner.webp"
-            alt="BRIZO naturally written in the sand beside the ocean"
-            width={2400}
-            height={480}
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="block h-[180px] w-full object-cover object-[60%_center] sm:h-auto"
-        />
-        </div>
-    <div className="mx-auto max-w-5xl">
+ <section
+  id="faq"
+  className="scroll-mt-24 bg-white px-5 pb-16 pt-4 md:px-10 md:pb-24 md:pt-6"
+>
 
+  {/* Bar image divider */}
+<div
+  role="img"
+  aria-label="Brizo Paradiso Hotel bar"
+  className="mx-auto mb-10 w-full max-w-[1440px] md:mb-12"
+  style={{
+    height: "clamp(220px, 25vw, 420px)",
+    borderRadius: "32px",
+    overflow: "hidden",
+    backgroundImage: "url('/images/divider/brizo-bar-banner.webp')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+    clipPath: "inset(0 round 32px)",
+  }}
+/>
+
+  <div className="mx-auto max-w-5xl">
      {/* Section heading */}
         <div className="mx-auto max-w-3xl text-center">
         <h2 className="font-display text-[38px] leading-[1.12] text-navy sm:text-[48px] md:text-[58px]">
