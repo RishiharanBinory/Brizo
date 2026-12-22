@@ -15,7 +15,7 @@ export default function About() {
 
       <div className="mx-auto max-w-4xl text-center">
         <p className="text-[16px] font-medium text-sea-deep">Hello from Brizo Paradiso Hotel</p>
-        <p className="mt-5 font-display text-[30px] leading-[1.2] text-navy md:text-[44px] md:leading-[1.15]">
+        <p className="mt-5 font-display text-[23px] leading-[1.2] text-navy md:text-[44px] md:leading-[1.15]">
           Brizo Paradiso Hotel is a charming boutique hotel nestled within walking distance of the beach.
           Experience the warmth of Sri Lankan hospitality in a serene, locally rooted environment where{" "}
           <span className="italic text-sea-deep">every detail is crafted with care.</span>
