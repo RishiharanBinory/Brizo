@@ -1,349 +1,203 @@
 "use client";
 
 import type { FormEvent } from "react";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  ArrowUpRight,
-} from "lucide-react";
-
+import Image from "next/image";
 import Navbar from "../components/Navbar";
+import { AnimatedAnchor, AnimatedButton } from "../components/AnimatedButton";
 
 const HOTEL_EMAIL = "hola@brizoparadiso.lk";
+const HOTEL_LOCATION = "Brizo Paradiso Polhena, 1310 Samson Dias Road, Polhena, Matara, Sri Lanka";
+const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HOTEL_LOCATION)}`;
+const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(HOTEL_LOCATION)}&z=16&output=embed`;
 
-const HOTEL_LOCATION =
-  "Brizo Paradiso Polhena, 1310 Samson Dias Road, Polhena, Matara, Sri Lanka";
-
-const MAP_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
-  HOTEL_LOCATION
-)}&z=16&output=embed`;
+const inputClass =
+  "mt-2 w-full rounded-[14px] border border-navy/15 bg-sand px-4 py-3.5 text-[16px] font-normal text-navy outline-none focus:border-sea focus:ring-2 focus:ring-sea/20";
 
 export default function ContactPage() {
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    const form = new FormData(event.currentTarget);
-
-    const subject = "Brizo Paradiso Hotel - Inquiry";
-
+    const data = new FormData(event.currentTarget);
+    const subject = `Inquiry from ${data.get("name")}`;
     const body = [
-      `Name: ${form.get("name")}`,
-      `Mobile: ${form.get("mobile") || "Not provided"}`,
-      `Email: ${form.get("email")}`,
+      `Name: ${data.get("name")}`,
+      `Mobile: ${data.get("phone") || "Not provided"}`,
+      `Email: ${data.get("email")}`,
       "",
-      `Message: ${form.get("message")}`,
+      String(data.get("msg") || ""),
     ].join("\n");
-
-    window.location.href =
-      `mailto:${HOTEL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${HOTEL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-navy/15 bg-white px-5 py-4 text-[15px] text-navy outline-none transition focus:border-[#31AAB7] focus:ring-2 focus:ring-[#31AAB7]/20";
-
   return (
-    <main className="min-h-screen bg-sand text-navy">
-
+    <main className="min-h-screen overflow-x-clip bg-sand font-body text-navy">
       <Navbar />
 
-      {/* Main contact page */}
-      <div className="relative isolate overflow-hidden">
-
-        {/* Top-left shell illustration */}
-        <img
-          src="/images/contact/shell.png"
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute left-[5%] top-36 hidden w-[115px] select-none object-contain mix-blend-multiply lg:block xl:w-[155px] 2xl:w-[200px]"
-        />
-
-        {/* Bottom-right pearl illustration */}
-        <img
-          src="/images/contact/pearl.png"
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute bottom-10 right-3 hidden w-[clamp(72px,calc(50vw_-_564px),180px)] select-none object-contain mix-blend-multiply xl:block"
-        />
-
-        {/* Page heading */}
-        <section className="relative z-10 px-5 pb-10 pt-28 text-center md:px-10 md:pb-12 md:pt-36">
-
-          <h1 className="font-display text-[48px] leading-[1.1] text-navy md:text-[72px]">
-            Contact Us
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-navy/75 md:text-[18px]">
-            Let us know your travel plans and accommodation
-            requirements. Our team would be delighted to assist you.
+      {/* Contact hero */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-28 sm:px-8 md:pb-20 md:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="space-y-5">
+          <p className="text-[13px] uppercase tracking-[0.14em] text-navy/65">
+            Polhena · Matara · Sri Lanka
           </p>
+          <h1 className="font-display text-[64px] leading-none sm:text-[80px] lg:text-[100px]">
+            Contact <em className="text-sea-deep">Us</em>
+          </h1>
+          <p className="max-w-lg text-[17px] leading-[1.8] text-navy/75 md:text-[18px]">
+            Send us an inquiry and we will get back to you, or reach us directly using the details below.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <AnimatedAnchor href="tel:+94771310540" label="Call us" />
+            <AnimatedAnchor href={`mailto:${HOTEL_EMAIL}`} label="Email us" />
+          </div>
+        </div>
 
-        </section>
+        {/* Arched hotel logo and golden shell */}
+        <div className="relative mx-auto w-full max-w-[400px]">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[200px] rounded-b-[24px] border-[10px] border-white bg-cream shadow-[0_16px_40px_rgba(19,40,74,0.16)]">
+            <Image
+              src="/images/contact/contact-beach.webp"
+              alt="Brizo Paradiso Polhena"
+              fill
+              priority
+              sizes="(max-width: 1024px) 90vw, 400px"
+              className="object-cover object-center"
+            />
+          </div>
+        </div>
+      </section>
 
-        {/* Inquiry form and contact information */}
-        <section className="relative z-10 mx-auto grid max-w-6xl items-stretch gap-6 px-5 pb-16 md:grid-cols-2 md:gap-8 md:px-10 md:pb-20">
+      {/* Inquiry form and contact information */}
+      <section id="form" className="mx-auto grid max-w-6xl scroll-mt-28 items-stretch gap-7 px-5 pb-16 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-8">
+        <div className="relative overflow-hidden rounded-[28px] bg-white p-6 shadow-sm sm:p-9 lg:p-10">
+          <h2 className="relative mb-7 font-display text-[36px] leading-tight md:text-[44px]">
+            Send us an inquiry
+          </h2>
+          <form onSubmit={handleSubmit} className="relative space-y-5">
+            <label className="block text-[15px] font-semibold">
+              Your Name *
+              <input name="name" autoComplete="name" required className={inputClass} />
+            </label>
+            <label className="block text-[15px] font-semibold">
+              Mobile Number
+              <input name="phone" type="tel" autoComplete="tel" className={inputClass} />
+            </label>
+            <label className="block text-[15px] font-semibold">
+              Email Address *
+              <input name="email" type="email" autoComplete="email" required className={inputClass} />
+            </label>
+            <label className="block text-[15px] font-semibold">
+              Your Message *
+              <textarea name="msg" rows={5} required className={`${inputClass} min-h-[150px] resize-y`} />
+            </label>
+            <AnimatedButton type="submit" label="Send Message" className="inline-flex w-full" />
+            <p className="text-[13px] leading-relaxed text-navy/65">
+              Opens your email application to send the inquiry.
+            </p>
+          </form>
+        </div>
 
-          {/* Left side - Inquiry form */}
-          <div className="rounded-[28px] bg-white p-6 shadow-sm md:p-9">
-
-            <h2 className="mb-7 font-display text-[28px] leading-tight md:text-[32px]">
-              Send us an inquiry
-            </h2>
-
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-5"
-            >
-
-              {/* Name */}
-              <div>
-
-                <label
-                  htmlFor="name"
-                  className="mb-2 block text-[14px] font-medium"
-                >
-                  Your Name *
-                </label>
-
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  placeholder="Enter your name"
-                  autoComplete="name"
-                  required
-                  className={inputClass}
-                />
-
+        <div className="relative flex flex-col gap-7 overflow-hidden rounded-[28px] bg-navy p-6 text-white sm:p-9 lg:p-10">
+          <h2 className="relative font-display text-[36px] leading-tight md:text-[44px]">Contact Information</h2>
+          <div className="relative space-y-6 text-[17px] leading-relaxed text-white/90">
+            <div>
+              <h3 className="mb-1 text-[13px] font-semibold uppercase tracking-widest text-[#a5dedd]">Address</h3>
+              <address className="not-italic">
+                Brizo Paradiso Polhena,<br />
+                1310 Samson Dias Road,<br />
+                Polhena, Matara, Sri Lanka.
+              </address>
+            </div>
+            <div>
+              <h3 className="mb-1 text-[13px] font-semibold uppercase tracking-widest text-[#a5dedd]">Phone</h3>
+              <a href="tel:+94771310540" className="hover:underline">+94 77 1310 540</a>
+            </div>
+            <div>
+              <h3 className="mb-1 text-[13px] font-semibold uppercase tracking-widest text-[#a5dedd]">Email</h3>
+              <a href={`mailto:${HOTEL_EMAIL}`} className="break-words hover:underline">{HOTEL_EMAIL}</a>
+            </div>
+          </div>
+          <div className="relative grid grid-cols-2 gap-3 pt-1">
+            {[{ label: "Check-in", time: "2:00 PM" }, { label: "Check-out", time: "11:00 AM" }].map(({ label, time }) => (
+              <div key={label} className="rounded-2xl bg-white/10 p-4 sm:p-5">
+                <p className="text-[14px] text-white/75">{label}</p>
+                <p className="mt-1 font-display text-[28px] leading-tight sm:text-[34px]">{time}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              {/* Mobile number */}
-              <div>
+      {/* Interactive Google Maps */}
+      <section id="map" className="mx-auto max-w-6xl scroll-mt-28 px-5 pb-20 sm:px-8">
+        <div className="relative">
+          <div className="overflow-hidden rounded-[28px] border-[8px] border-white bg-white shadow-[0_14px_34px_rgba(19,40,74,0.14)]">
+            <iframe
+              src={MAP_EMBED}
+              title="Brizo Paradiso Hotel Location"
+              className="block h-[360px] w-full border-0 md:h-[460px]"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[15px] text-navy/70">Polhena, Matara, Sri Lanka.</p>
+          <AnimatedAnchor
+            href={MAP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            label="Open in Google Maps"
+          />
+        </div>
+      </section>
 
-                <label
-                  htmlFor="mobile"
-                  className="mb-2 block text-[14px] font-medium"
-                >
-                  Mobile Number
-                </label>
+      {/* Coastal Footer */}
+      <footer className="relative mt-16 bg-navy text-white">
 
-                <input
-                  id="mobile"
-                  name="mobile"
-                  type="tel"
-                  placeholder="Enter your mobile number"
-                  autoComplete="tel"
-                  className={inputClass}
-                />
+        {/* Wave transition */}
+        <div className="absolute -top-[28px] left-0 w-full">
+          <svg
+            viewBox="0 0 1440 40"
+            preserveAspectRatio="none"
+            className="block h-[30px] w-full fill-navy"
+            aria-hidden="true"
+          >
+            <path d="M0,18 C240,-8 480,38 720,18 C960,-8 1200,38 1440,18 L1440,40 L0,40 Z" />
+          </svg>
+        </div>
 
-              </div>
+        <div className="relative flex min-h-[180px] items-center justify-center overflow-hidden md:min-h-[250px]">
 
-              {/* Email address */}
-              <div>
+          {/* Coastal corner illustrations */}
+          {(["left", "right"] as const).map((side) => (
+            <div
+              key={side}
+              aria-hidden="true"
+              className={`pointer-events-none absolute bottom-0 h-full w-[28%] max-w-[380px] ${side === "left" ? "left-0" : "right-0"}`}
+              style={{
+                backgroundImage: "url('/images/contact/coastal-footer.png')",
+                backgroundSize: "300% auto",
+                backgroundPosition: `${side} bottom`,
+                backgroundRepeat: "no-repeat",
+              }}
+            />
+          ))}
 
-                <label
-                  htmlFor="email"
-                  className="mb-2 block text-[14px] font-medium"
-                >
-                  Email Address *
-                </label>
+          {/* Footer text */}
+          <div className="relative z-10 mx-auto flex max-w-[55%] flex-col items-center gap-3 py-12 text-center">
 
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="Enter your email address"
-                  autoComplete="email"
-                  required
-                  className={inputClass}
-                />
+            <p className="font-display text-[24px] leading-tight md:text-[32px]">
+              Brizo Paradiso Hotel
+            </p>
 
-              </div>
-
-              {/* Message */}
-              <div>
-
-                <label
-                  htmlFor="message"
-                  className="mb-2 block text-[14px] font-medium"
-                >
-                  Your Message *
-                </label>
-
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  placeholder="Your questions or booking inquiry"
-                  required
-                  className={`${inputClass} resize-y`}
-                />
-
-              </div>
-
-              {/* Send Message button */}
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-navy px-8 py-4 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-[#0E5D62]"
-              >
-                Send Message
-
-                <ArrowUpRight size={18} />
-
-              </button>
-
-              <p className="text-[12px] text-navy/60">
-                Opens your email application to send the inquiry.
-              </p>
-
-            </form>
+            <p className="text-[12px] leading-relaxed text-white/80 md:text-[14px]">
+              Check-in 2:00 PM · Check-out 11:00 AM
+            </p>
 
           </div>
 
-          {/* Right side */}
-          <div className="flex min-w-0 flex-col gap-6">
-
-            {/* Contact information */}
-            <div className="rounded-[28px] bg-white p-6 shadow-sm md:p-9">
-
-              <h2 className="mb-7 font-display text-[28px] leading-tight md:text-[32px]">
-                Contact Information
-              </h2>
-
-              <div className="space-y-6">
-
-                {/* Address */}
-                <div className="flex items-start gap-4">
-
-                  <MapPin
-                    size={24}
-                    className="mt-1 shrink-0 text-[#31AAB7]"
-                  />
-
-                  <div>
-
-                    <h3 className="font-semibold">
-                      Address
-                    </h3>
-
-                    <p className="mt-1 leading-relaxed text-navy/75">
-                      Brizo Paradiso Polhena,
-                      <br />
-                      1310 Samson Dias Road,
-                      <br />
-                      Polhena, Matara, Sri Lanka.
-                    </p>
-
-                  </div>
-
-                </div>
-
-                {/* Phone */}
-                <div className="flex items-start gap-4">
-
-                  <Phone
-                    size={24}
-                    className="shrink-0 text-[#31AAB7]"
-                  />
-
-                  <div>
-
-                    <h3 className="font-semibold">
-                      Phone
-                    </h3>
-
-                    <a
-                      href="tel:+94771310540"
-                      className="mt-1 block text-navy/75 transition-colors hover:text-[#31AAB7]"
-                    >
-                      +94 77 1310 540
-                    </a>
-
-                  </div>
-
-                </div>
-
-                {/* Email */}
-                <div className="flex items-start gap-4">
-
-                  <Mail
-                    size={24}
-                    className="shrink-0 text-[#31AAB7]"
-                  />
-
-                  <div className="min-w-0">
-
-                    <h3 className="font-semibold">
-                      Email
-                    </h3>
-
-                    <a
-                      href={`mailto:${HOTEL_EMAIL}`}
-                      className="mt-1 block break-words text-navy/75 transition-colors hover:text-[#31AAB7]"
-                    >
-                      {HOTEL_EMAIL}
-                    </a>
-
-                  </div>
-
-                </div>
-
-                {/* Check-in and Check-out */}
-                <div className="flex items-start gap-4">
-
-                  <Clock
-                    size={24}
-                    className="shrink-0 text-[#31AAB7]"
-                  />
-
-                  <div className="space-y-2">
-
-                    <p>
-                      <span className="font-semibold">
-                        Check-in:
-                      </span>{" "}
-                      2:00 PM
-                    </p>
-
-                    <p>
-                      <span className="font-semibold">
-                        Check-out:
-                      </span>{" "}
-                      11:00 AM
-                    </p>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* Google Maps */}
-            <div className="relative min-h-[300px] flex-1 overflow-hidden rounded-[28px] bg-white shadow-sm">
-
-              <iframe
-                src={MAP_URL}
-                title="Brizo Paradiso Hotel Location"
-                className="absolute inset-0 h-full w-full border-0"
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-
-            </div>
-
-          </div>
-
-        </section>
-
-      </div>
-
+        </div>
+      </footer>
     </main>
   );
 }
