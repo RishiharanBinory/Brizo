@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   UserRound,
 } from "lucide-react";
 
@@ -19,8 +21,11 @@ const ROOMS = [
     name: "Duplex Black Room",
     price: 20000,
     sleeps: 2,
-    img: "/images/rooms/room-01.webp",
-    pos: "20% 50%",
+    images: [
+      "/images/rooms/room_duplex_black_1.webp",
+      "/images/rooms/room_duplex_black_2.webp",
+      "/images/rooms/room_duplex_black_3.webp",
+    ],
     description:
       "Black themed two floor room with one double bed, attached bathroom, balcony and swimming pool view. Suitable for solo, double or couple travelers.",
   },
@@ -29,8 +34,11 @@ const ROOMS = [
     name: "Captain Suite Family Room",
     price: 40000,
     sleeps: 4,
-    img: "/images/rooms/room-02.webp",
-    pos: "70% 50%",
+    images: [
+      "/images/rooms/room_family_1.webp",
+      "/images/rooms/room_family_2.webp",
+      "/images/rooms/room_family_3.webp",
+    ],
     description:
       "Spacious family suite featuring two double beds, private bathroom, air conditioning, and comfortable accommodation for up to four adults.",
   },
@@ -39,8 +47,11 @@ const ROOMS = [
     name: "Duplex Twin Room",
     price: 16000,
     sleeps: 2,
-    img: "/images/rooms/room-03.webp",
-    pos: "85% 40%",
+    images: [
+      "/images/rooms/room_duplex_twin_1.webp",
+      "/images/rooms/room_duplex_twin_2.webp",
+      "/images/rooms/room_duplex_twin_3.webp",
+    ],
     description:
       "Two floor room with two single beds, attached bathroom, balcony and swimming pool view. Suitable for solo travellers or two people.",
   },
@@ -49,8 +60,11 @@ const ROOMS = [
     name: "Courtyard Room",
     price: 30000,
     sleeps: 2,
-    img: "/images/rooms/room-04.webp",
-    pos: "40% 60%",
+    images: [
+      "/images/rooms/room_courtyard_1.webp",
+      "/images/rooms/room_courtyard_2.webp",
+      "/images/rooms/room_courtyard_3.webp",
+    ],
     description:
       "Spacious ground floor room with attached bathroom and a private courtyard garden. Suitable for solo, double or couple travellers.",
   },
@@ -59,8 +73,10 @@ const ROOMS = [
     name: "Budget Twin Room (Non AC)",
     price: 10000,
     sleeps: 2,
-    img: "/images/rooms/room-05.webp",
-    pos: "50% 50%",
+    images: [
+      "/images/rooms/room_twin_nonAC.webp",
+      "/images/rooms/room_twin_nonAC_toilet.webp",
+    ],
     description:
       "Room with two single beds, attached bathroom and balcony. Air conditioning is not included in this room. Suitable for solo travellers or two people who enjoy the natural tropical breeze.",
   },
@@ -69,8 +85,11 @@ const ROOMS = [
     name: "Duplex Blue Room",
     price: 20000,
     sleeps: 2,
-    img: "/images/rooms/room-06.webp",
-    pos: "40% 60%",
+    images: [
+      "/images/rooms/room_duplex_blue_1.webp",
+      "/images/rooms/room_duplex_blue_2.webp",
+      "/images/rooms/room_duplex_blue_3.webp",
+    ],
     description:
       "Blue themed two floor room with one double bed, attached bathroom, balcony and swimming pool view. Suitable for solo, double or couple travelers.",
   },
@@ -79,8 +98,12 @@ const ROOMS = [
     name: "Budget Connecting Room (Non AC)",
     price: 20000,
     sleeps: 4,
-    img: "/images/rooms/room-07.webp",
-    pos: "40% 60%",
+    images: [
+      "/images/rooms/room_connected_room1_nonAC.webp",
+      "/images/rooms/room_connected_room2_nonAC.webp",
+      "/images/rooms/room_connected_room1_toilet1.webp",
+      "/images/rooms/room_connected_room2_toilet2.webp",
+    ],
     description:
       "Two double rooms interconnected with a door lockable from both sides. Each rooms has an attached toilet. Cool air conditioning is not included in these rooms. Suitable for group or family travellers that enjoy the natural tropical breeze..",
   },
@@ -90,30 +113,75 @@ type Room = (typeof ROOMS)[number];
 
 const PRICING_PERIOD = "(October 2026 – January 2027)";
 
+// Reusable gallery. The room ID resets the active photo when switching rooms.
+function RoomGallery({ room }: { room: Room }) {
+  const [index, setIndex] = useState(0);
+  const total = room.images.length;
+
+  function movePhoto(direction: number) {
+    setIndex((current) => (current + direction + total) % total);
+  }
+
+  const arrowClass =
+  "absolute top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-white/25 text-navy shadow-lg backdrop-blur-md transition-all duration-300 hover:bg-navy hover:text-white hover:scale-110 active:scale-95 sm:h-12 sm:w-12";
+
+  return (
+    <div
+      className="relative aspect-[4/3] w-full overflow-hidden bg-white"
+      role="group"
+      aria-label={`${room.name} photo gallery`}
+    >
+      {/* Full photo without stretching or cutting off the bathroom details */}
+      <AnimatePresence initial={false}>
+        <motion.img
+          key={room.images[index]}
+          src={room.images[index]}
+          alt={`${room.name} — photo ${index + 1} of ${total}`}
+          className="absolute inset-0 h-full w-full object-contain"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          draggable={false}
+        />
+      </AnimatePresence>
+
+      {total > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => movePhoto(-1)}
+            aria-label="Previous room photo"
+            className={`${arrowClass} left-3 sm:left-4`}
+          >
+            <ChevronLeft size={23} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => movePhoto(1)}
+            aria-label="Next room photo"
+            className={`${arrowClass} right-3 sm:right-4`}
+          >
+            <ChevronRight size={23} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+        </>
+      )}
+
+      <span className="sr-only" aria-live="polite">
+        Photo {index + 1} of {total}
+      </span>
+    </div>
+  );
+}
+
 // Individual room details
 function RoomDetails({ room }: { room: Room }) {
   return (
     <>
-      {/* Room image */}
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.img
-            key={room.id}
-            src={room.img}
-            alt={`${room.name} interior`}
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: room.pos }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          />
-        </AnimatePresence>
-      </div>
+      <RoomGallery key={room.id} room={room} />
 
-      {/* Room details - Reduced bottom padding */}
-      <div className="p-5 pb-4 md:p-8 md:pb-6">
-
+      {/* Room details */}
+      <div className="p-5 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
 
           {/* Room name */}
@@ -162,15 +230,16 @@ function RoomDetails({ room }: { room: Room }) {
             </p>
           </div>
 
+          {/* Booking button */}
           {/* Animated booking button */}
-          <AnimatedLink
-            href={
-              BOOKING_URL === "#rooms"
-                ? "#contact"
-                : BOOKING_URL
-            }
-            label="View Room Details"
-          />
+            <AnimatedLink
+              href={
+                BOOKING_URL === "#rooms"
+                  ? "#contact"
+                  : BOOKING_URL
+              }
+              label="View Room Details"
+            />
         </div>
       </div>
     </>
@@ -210,7 +279,6 @@ export default function Rooms() {
 
         {/* Section heading */}
         <div className="relative flex items-end justify-between gap-6">
-
           <h2 className="font-display text-[38px] leading-[1.08] md:text-[56px]">
             Our aesthetically
             <br className="hidden sm:block" /> designed rooms
@@ -270,7 +338,6 @@ export default function Rooms() {
 
                     {/* Price and arrows */}
                     <span className="flex shrink-0 items-center gap-3">
-
                       <span className="whitespace-nowrap text-[14px] font-semibold tabular-nums">
                         LKR {r.price.toLocaleString("en-LK")}{" "}
 
@@ -325,9 +392,7 @@ export default function Rooms() {
                         className="overflow-hidden lg:hidden"
                       >
                         <div className="mb-5 overflow-hidden rounded-[24px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8">
-
                           <RoomDetails room={r} />
-
                         </div>
                       </motion.div>
                     )}
@@ -337,11 +402,9 @@ export default function Rooms() {
             })}
           </ul>
 
-          {/* Desktop room preview - Automatically adjusts height */}
-          <article className="hidden self-start overflow-hidden rounded-[28px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8 lg:col-span-7 lg:block">
-
+          {/* Desktop room preview */}
+          <article className="hidden overflow-hidden rounded-[28px] bg-paper shadow-[0_24px_60px_-30px_rgba(19,40,74,0.35)] ring-1 ring-navy/8 lg:col-span-7 lg:block">
             <RoomDetails room={room} />
-
           </article>
         </div>
       </div>
