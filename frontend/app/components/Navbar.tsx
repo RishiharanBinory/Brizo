@@ -88,7 +88,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`brizo-site-navbar fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solidNavbar
           ? "bg-white/95 shadow-sm backdrop-blur-md"
           : "bg-transparent"

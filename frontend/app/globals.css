@@ -286,3 +286,274 @@ html {
     display: none;
   }
 }
+
+
+/* ========================================
+   BRIZO OPENING INTRO & HERO
+   Replace ONLY your previous hero/intro CSS block.
+======================================== */
+
+@font-face {
+  font-family: "Brizo Hero Display";
+  src: url("/fonts/brizo-hero-display.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Brizo Hero Body";
+  src: url("/fonts/brizo-hero-body.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Normal scrolling — no sticky stage, scroll runway or liquid effect. */
+.brizo-hero-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(470px, 100svh);
+  display: flex;
+  align-items: center;
+  padding: 125px clamp(26px, 8vw, 145px) 85px;
+  background: #564335;
+  color: #f8f5ec;
+  font-family: "Brizo Hero Body", Arial, sans-serif;
+}
+.brizo-hero-photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.brizo-hero-image {
+  object-fit: cover;
+  object-position: center;
+}
+.brizo-hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(9,20,27,.69), rgba(9,20,27,.42) 42%, rgba(9,20,27,.03) 83%),
+    linear-gradient(180deg, #08172879, transparent 29%, transparent 65%, #08172840);
+}
+.brizo-hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(680px, 60vw);
+  max-width: 100%;
+  color: #f8f5ec;
+}
+.brizo-hero-eyebrow {
+  margin: 0 0 22px;
+  font-size: 12px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.brizo-hero-copy h1 {
+  margin: 0 0 23px;
+  font-family: "Brizo Hero Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(49px, 6.5vw, 104px);
+  letter-spacing: -.038em;
+  line-height: .94;
+  text-shadow: 0 3px 40px #0004;
+}
+.brizo-hero-title-line {
+  display: block;
+}
+.brizo-hero-description {
+  max-width: 575px;
+  margin: 0 0 24px;
+  font-size: clamp(13px, 1.25vw, 18px);
+  line-height: 1.65;
+  color: #fff;
+  text-shadow: 0 2px 15px #0007;
+}
+.brizo-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  border-radius: 100px;
+  background: #f8f5ec;
+  color: #13284a;
+  padding: 16px 24px;
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .25s, transform .25s;
+}
+.brizo-hero-cta:hover {
+  background: #d7e9dd;
+  transform: translateY(-2px);
+}
+.brizo-hero-cta:focus-visible,
+.brizo-hero-skip:focus-visible {
+  outline: 2px solid #e8b775;
+  outline-offset: 5px;
+}
+.brizo-hero-location {
+  position: absolute;
+  right: 8vw;
+  bottom: 27px;
+  z-index: 3;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: white;
+}
+
+/* Centered SVG mask. Image is fixed behind the transforming aperture. */
+.brizo-hero-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+}
+.brizo-hero-intro-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.brizo-hero-skip {
+  position: absolute;
+  bottom: 26px;
+  right: 26px;
+  padding: 11px 16px;
+  border: 1px solid #fff6;
+  border-radius: 100px;
+  background: #4e3d32bb;
+  backdrop-filter: blur(10px);
+  color: white;
+  font: 12px "Brizo Hero Body", Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* Hidden only during the opening mask. Other pages are not affected. */
+.brizo-hero-hero[data-intro-phase="mask"] .brizo-hero-copy,
+.brizo-hero-hero[data-intro-phase="mask"] .brizo-hero-location,
+body:has(.brizo-hero-hero[data-intro-phase="mask"]) .brizo-site-navbar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.brizo-hero-hero[data-intro-phase="mask"] .brizo-hero-shade {
+  opacity: 0;
+}
+
+/* Word-level clipping and staggered vertical reveal. */
+.brizo-reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 .025em .10em;
+  margin-bottom: -.10em;
+}
+.brizo-reveal-word-inner {
+  display: inline-block;
+}
+@keyframes brizo-word-enter {
+  from { transform: translateY(120%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes brizo-fade-up {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes brizo-navbar-enter {
+  from { opacity: 0; translate: 0 -24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes brizo-shade-enter {
+  from { opacity: .428; }
+  to { opacity: 1; }
+}
+.brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-shade {
+  animation: brizo-shade-enter 340ms ease both;
+}
+body:has(.brizo-hero-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
+  animation: brizo-navbar-enter 680ms cubic-bezier(.22,1,.36,1) 250ms both;
+}
+.brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-eyebrow {
+  animation: brizo-fade-up 500ms cubic-bezier(.22,1,.36,1) 270ms both;
+}
+.brizo-hero-hero[data-intro-phase="reveal"] h1 .brizo-reveal-word-inner {
+  animation: brizo-word-enter 640ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(370ms + var(--word-index, 0) * 75ms);
+}
+.brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-description .brizo-reveal-word-inner {
+  animation: brizo-word-enter 450ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(980ms + var(--word-index, 0) * 20ms);
+}
+.brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-cta {
+  animation: brizo-fade-up 600ms cubic-bezier(.22,1,.36,1) 1690ms both;
+}
+.brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-location {
+  animation: brizo-fade-up 600ms cubic-bezier(.22,1,.36,1) 1720ms both;
+}
+
+/* Responsive layout. */
+@media (max-width: 1050px) {
+  .brizo-hero-copy { width: min(730px, 80vw); }
+}
+@media (max-width: 650px) {
+  .brizo-hero-hero {
+    min-height: max(520px, 100svh);
+    padding: 112px 6vw 72px;
+  }
+  .brizo-hero-image { object-position: 48% center; }
+  .brizo-hero-shade {
+    background: linear-gradient(90deg, #07191caa, #07191c38),
+      linear-gradient(0deg, #07191c99, transparent 65%);
+  }
+  .brizo-hero-copy { width: 100%; }
+  .brizo-hero-copy h1 {
+    font-size: clamp(37px, 9.4vw, 60px);
+    margin-bottom: 19px;
+    line-height: 1;
+  }
+  .brizo-hero-eyebrow { font-size: 10px; margin-bottom: 18px; }
+  .brizo-hero-description { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+  .brizo-hero-location { display: none; }
+  .brizo-hero-skip { right: 15px; bottom: 16px; }
+}
+@media (max-height: 540px) and (min-width: 651px) {
+  .brizo-hero-hero { padding-block: 95px 45px; }
+  .brizo-hero-copy { width: min(75vw, 730px); }
+  .brizo-hero-copy h1 { font-size: clamp(39px, 6.2vw, 66px); margin-bottom: 12px; }
+  .brizo-hero-description { font-size: 13px; margin-bottom: 14px; }
+  .brizo-hero-eyebrow { margin-bottom: 12px; }
+}
+
+/* Respect system reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .brizo-hero-intro { display: none !important; }
+  .brizo-hero-hero .brizo-hero-copy,
+  .brizo-hero-hero .brizo-hero-shade,
+  .brizo-hero-hero .brizo-hero-location,
+  body:has(.brizo-hero-hero) .brizo-site-navbar {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .brizo-hero-hero *,
+  body:has(.brizo-hero-hero) .brizo-site-navbar {
+    animation: none !important;
+  }
+}
+/* ========================================
+   NEARBY ACTIVITIES MAP
+======================================== */
+
+.nearby-map { height: 440px; border-radius: 22px; overflow: hidden; isolation: isolate; background: #efe3c4; }
+@media (min-width: 768px) { .nearby-map { height: 540px; } }
+
+.nearby-wrap .bp-mk { background: none; border: 0; }
+.nearby-wrap .bp-pin { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; color: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); transition: transform .2s; }
+.nearby-wrap .bp-pin svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.nearby-wrap .bp-on .bp-pin { transform: scale(1.25); border-color: #13284a; }
+.nearby-wrap .bp-lb { position: absolute; white-space: nowrap; font: 700 12px/1 var(--font-body); color: #13284a; background: #fff; border-radius: 999px; padding: 5px 9px; box-shadow: 0 2px 8px rgba(0, 0, 0, .22); }
+.nearby-wrap .bp-on .bp-lb { background: #13284a; color: #fff; }
+.nearby-wrap .bp-card .bp-pin { width: 56px; height: 56px; flex: none; }
+.nearby-wrap .bp-card .bp-pin svg { width: 30px; height: 30px; }

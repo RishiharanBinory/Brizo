@@ -82,22 +82,17 @@ export default function FAQSection() {
   className="scroll-mt-24 bg-white px-5 pb-16 pt-4 md:px-10 md:pb-24 md:pt-6"
 >
 
-  {/* Bar image divider */}
-<div
-  role="img"
-  aria-label="Brizo Paradiso Hotel bar"
-  className="mx-auto mb-10 w-full max-w-[1440px] md:mb-12"
-  style={{
-    height: "clamp(220px, 25vw, 420px)",
-    borderRadius: "32px",
-    overflow: "hidden",
-    backgroundImage: "url('/images/divider/brizo-bar-banner.webp')",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-    clipPath: "inset(0 round 32px)",
-  }}
-/>
+{/* Ocean Current image divider */}
+<div className="mx-auto mb-10 w-full max-w-[1440px] md:mb-12">
+  <Image
+    src="/images/divider/brizo-bar-banner.webp"
+    alt="Brizo Paradiso Hotel bar"
+    width={2048}
+    height={682}
+    sizes="(max-width: 768px) 100vw, 1440px"
+    className="block h-auto w-full object-contain"
+  />
+</div>
 
   <div className="mx-auto max-w-5xl">
      {/* Section heading */}

@@ -1,270 +1,210 @@
-
 "use client";
 
-import { Star, Quote } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 const REVIEWS = [
   {
     id: 1,
+    excerpt: "The room was clean, comfortable, and beautifully maintained, with stunning views and a relaxing atmosphere. The food was delicious, and every detail exceeded our expectations.",
     rating: 5,
     source: "Google Business Page",
     text: "We had an amazing honeymoon stay at this hotel. From the moment we arrived, the staff made us feel welcome and special. The room was clean, comfortable, and beautifully maintained, with stunning views and a relaxing atmosphere. The food was delicious, and every detail exceeded our expectations. The hospitality was exceptional, and the team went above and beyond to make our honeymoon memorable. We truly enjoyed every moment of our stay and would highly recommend this hotel to anyone looking for a perfect getaway. Thank you for making our honeymoon so wonderful!",
   },
   {
     id: 2,
+    excerpt: "The food was very tasty, the service was excellent, and the staff were very friendly and helpful. The atmosphere was relaxing and perfect for a short getaway.",
     rating: 5,
     source: "Google Business Page",
     text: "My husband and I stayed at Brizo Paradiso for two nights and we had a wonderful experience. We really enjoyed our stay. The food was very tasty, the service was excellent, and the staff were very friendly and helpful. The atmosphere was relaxing and perfect for a short getaway. Thank you to the team for making our stay so enjoyable. We would definitely love to visit again.",
   },
   {
     id: 3,
+    excerpt: "The place is very clean, everything is in pristine condition. The meals were very good with more original menus. The duplex-style room provides more space.",
     rating: 5,
     source: "Booking.com",
     text: "The availability and friendliness of the staff. They do everything to ensure the stay goes as smoothly as possible. The place is very clean, everything is in pristine condition. The meals were very good with more original menus. The duplex-style room provides more space. The hotel's atmosphere is very soothing.",
   },
 ];
 
-// Actual hotel review statistics
+// Existing ratings from the original component.
 const RATINGS = [
-  {
-    value: "5.0",
-    label: "Google Rating",
-  },
-  {
-    value: "104",
-    label: "Google Reviews",
-  },
-  {
-    value: "5.0",
-    label: "Tripadvisor Rating",
-  },
-  {
-    value: "2",
-    label: "Tripadvisor Reviews",
-  },
+  { source: "Google", value: "5.0", count: 104 },
+  { source: "Tripadvisor", value: "5.0", count: 2 },
 ];
 
-type Review = (typeof REVIEWS)[number];
+const AUTO_DELAY = 30000;
+const DISPLAY_FONT = '"Brizo Hero Display", var(--font-display), Georgia, serif';
 
-// Individual review card
-function ReviewCard({ review }: { review: Review }) {
-  return (
-    <article className="flex w-[min(85vw,460px)] shrink-0 flex-col rounded-[24px] border border-navy/10 bg-white p-6 md:p-8">
-
-      {/* Quotation mark and rating stars */}
-      <div className="flex items-center justify-between gap-4">
-
-        <Quote
-          size={30}
-          strokeWidth={1.5}
-          className="rotate-180 text-[#B59A65]"
-        />
-
-        <div
-          className="flex items-center gap-1.5"
-          aria-label={`${review.rating} out of 5 stars`}
-        >
-          {Array.from({ length: review.rating }).map(
-            (_, index) => (
-              <Star
-                key={index}
-                size={17}
-                fill="#B59A65"
-                stroke="#B59A65"
-                aria-hidden="true"
-              />
-            )
-          )}
-        </div>
-
-      </div>
-
-      {/* Review content */}
-      <p className="mt-6 flex-1 text-[15px] leading-[1.85] text-navy/80 md:text-[16px]">
-        {review.text}
-      </p>
-
-      {/* Reviewer and review source */}
-      <div className="mt-7 border-t border-navy/10 pt-5">
-
-        <p className="text-[16px] font-semibold text-navy">
-          Hotel Guest
-        </p>
-
-        <p className="mt-1 text-[14px] font-medium text-[#0E5D62]">
-          {review.source}
-        </p>
-
-      </div>
-
-    </article>
-  );
-}
-
-// Main reviews section
 export default function Reviews() {
+  const [index, setIndex] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [manual, setManual] = useState(false);
+  const review = REVIEWS[index];
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (hovered || focused || expanded || manual || motion.matches) return;
+
+    const timer = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % REVIEWS.length);
+    }, AUTO_DELAY);
+
+    const onMotionChange = () => {
+      if (motion.matches) window.clearTimeout(timer);
+    };
+
+    motion.addEventListener("change", onMotionChange);
+    return () => {
+      window.clearTimeout(timer);
+      motion.removeEventListener("change", onMotionChange);
+    };
+  }, [index, hovered, focused, expanded, manual]);
+
+  function selectReview(next: number) {
+    setIndex((next + REVIEWS.length) % REVIEWS.length);
+    setExpanded(false);
+    setManual(true);
+  }
+
+  const buttonStyle =
+    "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-navy/20 text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sea-deep";
+
   return (
     <section
-        id="reviews"
-        className="overflow-hidden bg-white pt-8 pb-16 md:pt-10 md:pb-24"
+      id="reviews"
+      aria-labelledby="reviews-heading"
+      className="relative overflow-hidden bg-white px-5 py-16 text-navy sm:px-10 md:py-24 lg:py-28"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
+    >
+      <div className="relative mx-auto max-w-6xl text-center">
+        <h2
+          id="reviews-heading"
+          className="text-[12px] font-medium uppercase tracking-[0.24em] text-sea-deep sm:text-[14px]"
         >
-
-      {/* Section heading */}
-      <div className="mx-auto max-w-4xl px-5 text-center md:px-10">
-
-        <h2 className="font-display text-[42px] leading-[1.08] text-navy sm:text-[56px] md:text-[68px]">
-          What our guests
-          <br className="hidden sm:block" />
-          {" "}say about us.
+          Words from our guests
         </h2>
 
-        <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-navy/65 md:text-[18px]">
-          Discover the experiences shared by guests
-          who have stayed at Brizo Paradiso Hotel.
-        </p>
-
-      </div>
-
-      {/* Continuous sliding review cards */}
-      <div
-        className="review-viewport relative mx-auto mt-12 max-w-[1440px] overflow-hidden md:mt-16"
-        tabIndex={0}
-        aria-label="Guest reviews. Focus to pause movement."
-      >
-
-        <div className="review-track flex w-max">
-
-          {/* Original three review cards */}
-          <div className="review-group flex shrink-0 items-stretch gap-6 pr-6">
-
-            {REVIEWS.map((review) => (
-              <ReviewCard
-                key={review.id}
-                review={review}
-              />
-            ))}
-
-          </div>
-
-          {/* Duplicate cards for seamless sliding */}
-          <div
+        {/* One review at a time. No duplicated cards or horizontal track. */}
+        <div className="relative mt-8 sm:mt-12">
+          <span
             aria-hidden="true"
-            className="review-duplicate flex shrink-0 items-stretch gap-6 pr-6"
+            style={{ fontFamily: DISPLAY_FONT }}
+            className="pointer-events-none absolute -left-2 -top-12 select-none text-[120px] leading-none text-[#B59A65]/30 sm:-left-4 sm:-top-20 sm:text-[190px] lg:-left-8 lg:text-[220px]"
           >
+            “
+          </span>
 
-            {REVIEWS.map((review) => (
-              <ReviewCard
-                key={`duplicate-${review.id}`}
-                review={review}
-              />
-            ))}
+          <div aria-live={manual ? "polite" : "off"} aria-atomic="true">
+            <figure key={review.id} className="brizo-review-quote relative z-10 mx-auto max-w-[1040px] px-4 sm:px-14">
+              <blockquote className="flex min-h-[260px] items-center justify-center sm:min-h-[245px] lg:min-h-[260px]">
+                <p
+                  style={{ fontFamily: DISPLAY_FONT }}
+                  className="text-balance text-[clamp(34px,4.2vw,64px)] font-normal leading-[1.12] tracking-[-0.025em] text-navy"
+                >
+                  {review.excerpt}
+                </p>
+              </blockquote>
 
+              <figcaption className="mt-8 sm:mt-10">
+                <div
+                  className="mb-3 flex justify-center gap-1.5 text-[#B59A65]"
+                  aria-label={review.rating + " out of 5 stars"}
+                >
+                  {Array.from({ length: review.rating }, (_, star) => (
+                    <Star key={star} size={16} fill="currentColor" aria-hidden="true" />
+                  ))}
+                </div>
+                <p className="text-[16px] font-medium sm:text-[17px]">Hotel guest</p>
+                <p className="mt-1 text-[13px] text-navy/65">{review.source}</p>
+              </figcaption>
+
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls="brizo-full-review"
+                onClick={() => setExpanded((visible) => !visible)}
+                className="mt-5 text-[14px] font-medium text-sea-deep underline decoration-sea-deep/40 underline-offset-4 hover:decoration-sea-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sea-deep"
+              >
+                {expanded ? "Show less" : "Read full review"}
+              </button>
+              <div id="brizo-full-review" hidden={!expanded}>
+                <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.8] text-navy/80">
+                  {review.text}
+                </p>
+              </div>
+            </figure>
           </div>
 
+          <span
+            aria-hidden="true"
+            style={{ fontFamily: DISPLAY_FONT }}
+            className="pointer-events-none absolute -bottom-16 -right-2 select-none text-[120px] leading-none text-[#B59A65]/30 sm:-bottom-24 sm:-right-4 sm:text-[190px] lg:-right-8 lg:text-[220px]"
+          >
+            ”
+          </span>
         </div>
 
-        {/* Left side fade */}
-        <div className="review-fade pointer-events-none absolute inset-y-0 left-0 hidden w-16 bg-gradient-to-r from-white to-transparent md:block" />
+        {/* Manual selection stops automatic rotation. */}
+        <div className="relative z-10 mt-9 flex items-center justify-center gap-5 sm:mt-12">
+          <button type="button" className={buttonStyle} onClick={() => selectReview(index - 1)} aria-label="Previous review">
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
 
-        {/* Right side fade */}
-        <div className="review-fade pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-white to-transparent md:block" />
+          <div className="flex items-center gap-1.5" aria-label="Choose a review">
+            {REVIEWS.map((item, position) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => selectReview(position)}
+                aria-label={"Review " + (position + 1)}
+                aria-current={index === position ? "true" : undefined}
+                className="flex size-9 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea-deep"
+              >
+                <span className={"block h-2 rounded-full transition-[width,background-color] duration-200 " +
+                  (index === position ? "w-6 bg-[#B59A65]" : "w-2 bg-navy/20")}
+                />
+              </button>
+            ))}
+          </div>
 
-      </div>
+          <button type="button" className={buttonStyle} onClick={() => selectReview(index + 1)} aria-label="Next review">
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </div>
 
-      {/* Hotel rating summary */}
-      <div className="mx-auto mt-14 max-w-5xl px-5 md:mt-20 md:px-10">
-
-        <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4">
-
-          {RATINGS.map((rating, index) => (
-            <div
-              key={rating.label}
-              className={`px-3 text-center ${
-                index % 2 !== 0
-                  ? "border-l border-navy/10"
-                  : index !== 0
-                    ? "md:border-l md:border-navy/10"
-                    : ""
-              }`}
-            >
-
-              {/* Rating value */}
-              <p className="text-[46px] font-semibold leading-none text-navy md:text-[60px]">
-                {rating.value}
-              </p>
-
-              {/* Rating label */}
-              <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-navy/60 md:text-[13px]">
-                {rating.label}
-              </p>
-
-            </div>
+        {/* Original review statistics, in a compact footer rather than cards. */}
+        <div className="mx-auto mt-12 flex max-w-lg flex-wrap justify-center gap-3 border-t border-navy/10 pt-7 text-center sm:mt-16 sm:gap-7">
+          {RATINGS.map((rating) => (
+            <p key={rating.source} className="flex flex-wrap items-baseline justify-center gap-x-2 text-[16px] text-navy/70 md:text-[18px]">
+              <span className="font-semibold text-navy">{rating.source} {rating.value}/5</span>
+              <span>· {rating.count} reviews</span>
+            </p>
           ))}
-
         </div>
-
-        {/* Combined rating caption */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-
-          {/* Five gold stars */}
-          <div className="flex gap-1.5">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <Star
-                key={index}
-                size={18}
-                fill="#B59A65"
-                stroke="#B59A65"
-                aria-hidden="true"
-              />
-            ))}
-          </div>
-
-          <p className="text-center text-[14px] text-navy/65 md:text-[16px]">
-            Rated 5.0 on Google and Tripadvisor,
-            with 106 reviews across both platforms.
-          </p>
-
-        </div>
-
       </div>
 
-      {/* Sliding animation */}
-      <style jsx>{`
-        .review-track {
-          animation: slideReviews 45s linear infinite;
+      <style>{`
+        .brizo-review-quote {
+          animation: brizoReviewAppear 650ms ease-out both;
         }
-
-        .review-viewport:hover .review-track,
-        .review-viewport:focus-within .review-track {
-          animation-play-state: paused;
+        @keyframes brizoReviewAppear {
+          from { opacity: 0; transform: translateY(6px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-
-        @keyframes slideReviews {
-          from {
-            transform: translateX(0);
-          }
-
-          to {
-            transform: translateX(-50%);
-          }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-          .review-track {
-            animation: none;
-          }
-
-          .review-viewport {
-            overflow-x: auto;
-          }
-
-          .review-duplicate,
-          .review-fade {
-            display: none;
-          }
+          .brizo-review-quote { animation: none; }
         }
       `}</style>
-
     </section>
   );
 }
