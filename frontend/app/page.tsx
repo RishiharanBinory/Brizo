@@ -1,5 +1,6 @@
 
 import Hero from "./components/Hero";
+import BookingStrip from "./components/BookingStrip";
 import About from "./components/About";
 import Rooms from "./components/Rooms";
 import Amenities from "./components/Amenities";
@@ -14,6 +15,7 @@ export default function Home() {
       <div className="relative">
         <Hero />
       </div>
+      <BookingStrip />
       <About />
       {/* <Gallery /> */}
       <Rooms />

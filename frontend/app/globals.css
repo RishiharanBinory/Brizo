@@ -228,3 +228,61 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* ========================================
+   BOOKING SITES STRIP  (paste at the END of app/globals.css)
+======================================== */
+
+@keyframes booking-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.booking-strip {
+  width: 100%;
+  overflow: hidden;
+  /* soft fade on the left and right edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.booking-track {
+  display: flex;
+  width: max-content;
+  animation: booking-scroll 30s linear infinite;
+}
+
+.booking-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 56px;
+  padding-right: 56px;
+}
+
+.booking-strip:hover .booking-track,
+.booking-strip:focus-within .booking-track {
+  animation-play-state: paused;
+}
+
+/* On mobile (or reduced motion) it becomes a normal swipeable row */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .booking-strip {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: none;
+  }
+  .booking-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .booking-track {
+    animation: none;
+  }
+  .booking-group {
+    padding-left: 20px;
+  }
+  .booking-duplicate {
+    display: none;
+  }
+}
