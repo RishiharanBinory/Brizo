@@ -95,11 +95,11 @@ export default function Reviews() {
         </h2>
 
         {/* One review at a time. No duplicated cards or horizontal track. */}
-        <div className="relative mt-8 sm:mt-12">
+        <div className="brizo-section-content relative">
           <span
             aria-hidden="true"
             style={{ fontFamily: DISPLAY_FONT }}
-            className="pointer-events-none absolute -left-2 -top-12 select-none text-[120px] leading-none text-[#B59A65]/30 sm:-left-4 sm:-top-20 sm:text-[190px] lg:-left-8 lg:text-[220px]"
+            className="pointer-events-none absolute -left-2 -top-12 select-none text-[120px] leading-none text-[#D1D5D8] sm:-left-4 sm:-top-20 sm:text-[190px] lg:-left-8 lg:text-[220px]"
           >
             “
           </span>
@@ -117,7 +117,7 @@ export default function Reviews() {
 
               <figcaption className="mt-8 sm:mt-10">
                 <div
-                  className="mb-3 flex justify-center gap-1.5 text-[#B59A65]"
+                  className="mb-3 flex justify-center gap-1.5 text-[#9CA3AF]"
                   aria-label={review.rating + " out of 5 stars"}
                 >
                   {Array.from({ length: review.rating }, (_, star) => (
@@ -148,7 +148,7 @@ export default function Reviews() {
           <span
             aria-hidden="true"
             style={{ fontFamily: DISPLAY_FONT }}
-            className="pointer-events-none absolute -bottom-16 -right-2 select-none text-[120px] leading-none text-[#B59A65]/30 sm:-bottom-24 sm:-right-4 sm:text-[190px] lg:-right-8 lg:text-[220px]"
+            className="pointer-events-none absolute -bottom-16 -right-2 select-none text-[120px] leading-none text-[#D1D5D8] sm:-bottom-24 sm:-right-4 sm:text-[190px] lg:-right-8 lg:text-[220px]"
           >
             ”
           </span>
@@ -171,7 +171,7 @@ export default function Reviews() {
                 className="flex size-9 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea-deep"
               >
                 <span className={"block h-2 rounded-full transition-[width,background-color] duration-200 " +
-                  (index === position ? "w-6 bg-[#B59A65]" : "w-2 bg-navy/20")}
+                  (index === position ? "w-6 bg-[#9CA3AF]" : "w-2 bg-navy/20")}
                 />
               </button>
             ))}

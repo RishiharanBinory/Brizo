@@ -197,12 +197,34 @@ export default function Nearby() {
       };
 
       fit();
-      markers.forEach((m) => m.addTo(map));
+
+      markers.forEach((marker) => marker.addTo(map));
       map.on("zoomend moveend resize", layout);
-      api.current = {
-        refit: () => { fit(); layout(); },
-        refresh: () => { mark(); layout(); },
+
+      const frameId = requestAnimationFrame(() => {
+        if (cancelled) return;
+
+        map.invalidateSize();
+        fit();
+        layout();
+      });
+
+      remove = () => {
+        cancelAnimationFrame(frameId);
+        map.remove();
       };
+
+      api.current = {
+        refit: () => {
+          fit();
+          layout();
+        },
+        refresh: () => {
+          mark();
+          layout();
+        },
+      };
+
       setReady(true);
     });
 
@@ -252,28 +274,29 @@ export default function Nearby() {
           </h2>
         </motion.div>
 
-        {/* ===================================
-            MAP + SELECTED PLACE
-        =================================== */}
+        {/* Interactive map and selected place */}
 
-        <div className="nearby-wrap mx-auto mt-10 max-w-[1020px] md:mt-14">
-
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-3 md:justify-center">
+        <div className="brizo-section-content nearby-wrap mx-auto max-w-[1020px]">
+          <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2.5 pb-4 md:flex md:max-w-none md:justify-center">
             {VIEWS.map((v, i) => (
               <button
                 key={v.label}
                 type="button"
                 aria-pressed={i === view}
                 onClick={() => changeView(i)}
-                className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[14px] font-semibold ${
-                  i === view ? "border-navy bg-navy text-white" : "border-navy/15 bg-white text-navy"
-                }`}
+                className={`w-full cursor-pointer rounded-full border px-3 py-3
+                  text-center text-[13px] font-semibold transition-colors
+                  sm:text-[14px] md:w-auto md:px-5
+                  ${
+                    i === view
+                      ? "border-navy bg-navy text-white"
+                      : "border-navy/15 bg-white text-navy"
+                  }`}
               >
                 {v.label}
               </button>
             ))}
           </div>
-
           <div ref={mapEl} className="nearby-map" />
 
           {place && selected !== null ? (
@@ -336,13 +359,11 @@ export default function Nearby() {
           )}
         </div>
 
-        {/* ===================================
-            DISCOVER THE SOUTHERN COAST
-        =================================== */}
+        {/* Discover the southern coast */}
 
         <motion.div
           {...fadeIn}
-          className="mx-auto mt-10 max-w-5xl md:mt-12"
+          className="brizo-section-content mx-auto max-w-5xl"
         >
           <div className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
 

@@ -72,7 +72,7 @@ export default function Beaches() {
           Beaches near the hotel
         </h2>
 
-        <div ref={ref} className="mt-14 md:mt-20">
+        <div ref={ref} className="brizo-section-content">
           {/* ---------- PHONES + TABLETS: 2-column grid, the cards slide out from the middle ---------- */}
           <div className="mx-auto grid max-w-[420px] grid-cols-2 gap-x-4 gap-y-6 lg:hidden">
             {BEACHES.map((beach, index) => {

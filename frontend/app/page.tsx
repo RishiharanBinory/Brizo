@@ -11,7 +11,7 @@ import Reviews from "./components/Reviews";
 
 export default function Home() {
   return (
-    <main className="w-full bg-sand font-body text-navy">
+   <main className="brizo-home w-full bg-sand font-body text-navy"> 
       <Hero />
       <BookingStrip />
       <About />

@@ -288,7 +288,7 @@ export default function Rooms() {
         </div>
 
         {/* Rooms layout */}
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
+        <div className="brizo-section-content grid gap-10 lg:grid-cols-12 lg:gap-14">
 
           {/* Left-side room list */}
           <ul className="lg:col-span-5">

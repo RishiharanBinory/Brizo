@@ -83,7 +83,7 @@ export default function FAQSection() {
 >
 
 {/* Ocean Current image divider */}
-<div className="mx-auto mb-10 w-full max-w-[1440px] md:mb-12">
+<div className="brizo-heading-spacing mx-auto w-full max-w-[1440px]">
   <Image
     src="/images/divider/brizo-bar-banner.webp"
     alt="Brizo Paradiso Hotel bar"
@@ -105,7 +105,7 @@ export default function FAQSection() {
         </div>
 
         {/* FAQ list */}
-        <div className="mx-auto mt-12 max-w-4xl md:mt-20">
+       <div className="brizo-section-content mx-auto max-w-4xl">
 
           {FAQS.map((faq, index) => {
             const isOpen = active === index;

@@ -1,5 +1,6 @@
 /* Fonts must stay above the Tailwind import */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
 @import 'tailwindcss';
 
 /* Brand colours and fonts. Use them as bg-navy, text-sea-deep, font-display etc. */
@@ -14,6 +15,7 @@
 
   --font-display: 'Instrument Serif', 'Times New Roman', serif;
   --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
 }
 
 html {
@@ -546,8 +548,22 @@ body:has(.brizo-hero-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
    NEARBY ACTIVITIES MAP
 ======================================== */
 
-.nearby-map { height: 440px; border-radius: 22px; overflow: hidden; isolation: isolate; background: #efe3c4; }
-@media (min-width: 768px) { .nearby-map { height: 540px; } }
+ .nearby-map {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #efe3c4;
+  z-index: 0;
+}
+
+@media (min-width: 768px) {
+  .nearby-map {
+    height: 540px;
+  }
+}
 
 .nearby-wrap .bp-mk { background: none; border: 0; }
 .nearby-wrap .bp-pin { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; color: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); transition: transform .2s; }
@@ -557,3 +573,93 @@ body:has(.brizo-hero-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
 .nearby-wrap .bp-on .bp-lb { background: #13284a; color: #fff; }
 .nearby-wrap .bp-card .bp-pin { width: 56px; height: 56px; flex: none; }
 .nearby-wrap .bp-card .bp-pin svg { width: 30px; height: 30px; }
+
+
+
+/* =========================================
+   GLOBAL HEADING TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* Hero heading font */
+
+.brizo-hero-copy h1 {
+  font-family: var(--font-heading);
+  line-height: 1.04;
+}
+
+/* =========================================
+   COMMON SECTION SPACING
+========================================= */
+
+:root {
+  --section-padding-y: clamp(56px, 6vw, 88px);
+  --section-padding-x: clamp(20px, 3vw, 40px);
+  --section-content-gap: clamp(32px, 4vw, 48px);
+}
+
+/* Standard homepage sections */
+
+.brizo-home :is(
+  #about,
+  #rooms,
+  #nearby,
+  #reviews,
+  #faq,
+  #contact-preview
+) {
+  padding-block: var(--section-padding-y);
+  padding-inline: var(--section-padding-x);
+}
+
+/* Amenities: retain full-width slider */
+
+.brizo-home #amenities {
+  padding-block: var(--section-padding-y);
+}
+
+/* Avoid excessive gaps between white sections */
+
+.brizo-home :is(
+  #nearby,
+  #reviews,
+  #faq
+) {
+  padding-bottom: calc(var(--section-padding-y) / 2);
+}
+
+.brizo-home :is(
+  #reviews,
+  #faq,
+  #contact-preview
+) {
+  padding-top: calc(var(--section-padding-y) / 2);
+}
+
+/* Consistent heading-to-content spacing */
+
+.brizo-section-content {
+  margin-top: var(--section-content-gap);
+}
+
+.brizo-heading-spacing {
+  margin-bottom: var(--section-content-gap);
+}
+
+/* FAQ: change only question text, not numbers */
+
+.brizo-home #faq h3 button {
+  font-family: var(--font-body);
+}
+
+.brizo-home #faq h3 button > .font-semibold {
+  font-family: var(--font-heading);
+}

@@ -301,7 +301,7 @@ export default function Amenities() {
     >
 
       {/* Section heading */}
-      <div className="mb-12 px-5 text-center md:px-10">
+     <div className="brizo-heading-spacing px-5 text-center md:px-10">
         <h2 className="font-display text-[38px] leading-tight text-navy md:text-[56px]">
           Hotel Amenities
         </h2>
