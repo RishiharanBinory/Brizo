@@ -203,7 +203,7 @@ export default function EventsOffersPage() {
 
                   </p>
 
-                  <p className="mt-1 text-[13px] italic text-navy/65">
+                  <p className="mt-1 text-[13px]  text-navy/65">
                     October 2026 – January 2027
                   </p>
 

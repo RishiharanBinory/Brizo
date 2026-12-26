@@ -268,7 +268,7 @@ export default function Nearby() {
           <h2 className="font-display text-[42px] leading-none text-navy sm:text-[56px] md:text-[80px]">
             Location and
             <br />
-            <span className="italic">
+            <span className="not-italic">
               Nearby Activities
             </span>
           </h2>

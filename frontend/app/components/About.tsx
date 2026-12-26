@@ -18,7 +18,7 @@ export default function About() {
         <p className="mt-5 font-display text-[23px] leading-[1.2] text-navy md:text-[44px] md:leading-[1.15]">
           Brizo Paradiso Hotel is a charming boutique hotel nestled within walking distance of the beach.
           Experience the warmth of Sri Lankan hospitality in a serene, locally rooted environment where{" "}
-          <span className="italic text-sea-deep">every detail is crafted with care.</span>
+          <span className="text-sea-deep">every detail is crafted with care.</span>
         </p>
       </div>
 

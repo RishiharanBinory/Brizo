@@ -225,7 +225,7 @@ function RoomDetails({ room }: { room: Room }) {
               </span>
             </p>
 
-            <p className="mt-1 text-[13px] italic text-navy/60">
+            <p className="mt-1 text-[13px]  text-navy/60">
               {PRICING_PERIOD}
             </p>
           </div>

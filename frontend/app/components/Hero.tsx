@@ -14,7 +14,11 @@ type HeroProps = {
 type Phase = "mask" | "reveal" | "ready";
 
 const MASK_DURATION = 4750;
-const PALETTE = [[86, 67, 53], [153, 126, 103], [233, 219, 198]] as const;
+const PALETTE = [
+  [245, 239, 227],
+  [245, 239, 227],
+  [245, 239, 227],
+] as const;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => {
   const t = clamp(n);
@@ -284,12 +288,10 @@ export default function Hero({
                 </g>
               </mask>
             </defs>
-            <rect ref={screenRef} width="1440" height="900" fill="#564335"
+            <rect ref={screenRef} width="1440" height="900" fill="#F5EFE3"
               mask={"url(#" + maskId + ")"} />
           </svg>
-          <button className="brizo-hero-skip" type="button" onClick={skipIntro}>
-            Skip intro
-          </button>
+  
         </div>
       )}
       <noscript><style>{`
