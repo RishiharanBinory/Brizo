@@ -139,7 +139,7 @@ export default function Navbar() {
                       : "page"
                     : undefined
                 }
-                className="group relative whitespace-nowrap py-2 transition-colors hover:text-[#bd4926]"
+                className="group relative whitespace-nowrap py-2 transition-colors hover:text-[#17A9BF]"
               >
 
                 <span>{link.label}</span>
@@ -150,7 +150,7 @@ export default function Navbar() {
                   aria-hidden="true"
                   className={`absolute bottom-0 left-0
                     h-[2px] w-full origin-left rounded-full
-                    bg-[#bd4926]
+                    bg-[#17a9bf]
                     transition-transform duration-300
                     ease-out motion-reduce:transition-none
                     ${
@@ -244,7 +244,7 @@ export default function Navbar() {
                     aria-hidden="true"
                     className={`absolute bottom-0 left-0
                       h-[2px] w-full origin-left rounded-full
-                      bg-[#bd4926]
+                      bg-[#17a9bf]
                       transition-transform duration-300
                       motion-reduce:transition-none
                       ${
