@@ -120,8 +120,8 @@ export default function Navbar() {
 
         {/* Desktop navigation */}
 
-        <nav className="hidden items-center gap-5 text-[15px] font-normal text-[#1c1c1c] xl:flex">
-
+        
+<nav className="hidden items-center gap-5 text-[17px] font-normal text-[#1c1c1c] xl:flex">
           {LINKS.map((link) => {
             const isActive = activeLink === link.href;
 
