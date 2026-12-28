@@ -347,6 +347,28 @@ export default function Hero({
             className="brizo-google-rating"
             aria-label="View Google reviews for Brizo Paradiso Hotel"
           >
+            <svg
+              className="brizo-google-icon"
+              viewBox="0 0 48 48"
+              aria-hidden="true"
+            >
+              <path
+                fill="#4285F4"
+                d="M43.61 24.46c0-1.36-.12-2.67-.35-3.96H24v7.49h11.01a9.41 9.41 0 0 1-4.08 6.18v5.13h6.61c3.86-3.56 6.07-8.8 6.07-14.84z"
+              />
+              <path
+                fill="#34A853"
+                d="M24 44c5.51 0 10.13-1.83 13.51-4.96l-6.61-5.13c-1.83 1.23-4.17 1.95-6.9 1.95-5.32 0-9.82-3.59-11.43-8.42H5.73v5.29A20 20 0 0 0 24 44z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M12.57 27.44A12 12 0 0 1 12 24c0-1.19.2-2.34.57-3.44v-5.29H5.73A20 20 0 0 0 4 24c0 3.23.77 6.29 1.73 8.73z"
+              />
+              <path
+                fill="#EA4335"
+                d="M24 12.14c3 0 5.69 1.03 7.81 3.05l5.85-5.85C34.12 6.04 29.51 4 24 4 16.18 4 9.42 8.48 5.73 15.27l6.84 5.29C14.18 15.73 18.68 12.14 24 12.14z"
+              />
+            </svg>
             <span className="brizo-google-stars" aria-hidden="true">
               {Array.from({ length: 5 }, (_, index) => (
                 <Star
@@ -363,7 +385,7 @@ export default function Hero({
             </span>
 
             <span className="brizo-google-label">
-              Google Reviews · 100+
+              · 100+ reviews
             </span>
           </a>
         </div>

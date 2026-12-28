@@ -142,9 +142,9 @@ export default function FAQSection() {
                       aria-hidden="true"
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 md:h-12 md:w-12 ${
                         isOpen
-                          ? "bg-navy text-white"
-                          : "bg-sand text-navy group-hover:bg-navy group-hover:text-white"
-                      }`}
+                          ? "bg-sea-deep text-white"
+                          : "bg-sand text-navy group-hover:bg-sea-deep group-hover:text-white"
+                          }`}
                     >
                       {isOpen ? (
                         <X size={20} strokeWidth={1.7} />

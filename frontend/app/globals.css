@@ -11,7 +11,7 @@
   --color-sand: #fbf8f2;
   --color-paper: #ffffff;
   --color-sea: #1aa3a6;
-  --color-sea-deep: #0d6b70;
+  --color-sea-deep: #17a9bf;
 
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-subheading: 'Jost', ui-sans-serif, system-ui, sans-serif;
@@ -108,7 +108,7 @@ body {
   justify-content: center;
   gap: 12px;
 
-  background-color: #14284a;
+  background-color: #000000;
   color: #ffffff;
 
   border: 1px solid #14284a;
@@ -375,8 +375,8 @@ body :where(*):not(:where(
 #reviews blockquote p {
   font-family: var(--font-body) !important;
   font-weight: 300;
-  font-size: clamp(25px, 3vw, 42px);
-  line-height: 1.32;
+  font-size: clamp(18px, 2.2vw, 30px);
+  line-height: 1.45;
   letter-spacing: 0;
 }
 
@@ -1218,5 +1218,35 @@ body:has(.brizo-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
 
   .brizo-google-score {
     font-size: 13px;
+  }
+}
+@media (max-width: 767px) {
+  .about-intro {
+    position: relative;
+  }
+
+  .about-starfish {
+    position: absolute;
+    top: -48px;
+    right: 8px;
+    left: auto;
+    bottom: auto;
+    width: 40px;
+    height: auto;
+    transform: none;
+    pointer-events: none;
+  }
+}
+.brizo-google-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-right: 3px;
+}
+
+@media (max-width: 767px) {
+  .brizo-google-icon {
+    width: 18px;
+    height: 18px;
   }
 }

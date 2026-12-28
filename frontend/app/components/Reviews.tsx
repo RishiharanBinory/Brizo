@@ -89,7 +89,7 @@ export default function Reviews() {
       <div className="relative mx-auto max-w-6xl text-center">
         <h2
           id="reviews-heading"
-          className="text-[12px] font-medium uppercase tracking-[0.24em] text-sea-deep sm:text-[14px]"
+          className="text-[12px] font-medium uppercase tracking-[0.24em] text-sea-deep sm:text-[16px]"
         >
           Words from our guests
         </h2>
@@ -121,11 +121,11 @@ export default function Reviews() {
                   aria-label={review.rating + " out of 5 stars"}
                 >
                   {Array.from({ length: review.rating }, (_, star) => (
-                    <Star key={star} size={16} fill="currentColor" aria-hidden="true" />
+                    <Star key={star} size={22} fill="currentColor" aria-hidden="true" />
                   ))}
                 </div>
-                <p className="text-[16px] font-medium sm:text-[17px]">Hotel guest</p>
-                <p className="mt-1 text-[13px] text-navy/65">{review.source}</p>
+                <p className="text-[20px] font-medium sm:text-[22px]">Hotel guest</p>
+                <p className="mt-1 text-[16px] text-navy/65 sm:text-[18px]">{review.source}</p>
               </figcaption>
 
               <button
@@ -133,7 +133,7 @@ export default function Reviews() {
                 aria-expanded={expanded}
                 aria-controls="brizo-full-review"
                 onClick={() => setExpanded((visible) => !visible)}
-                className="mt-5 text-[14px] font-medium text-sea-deep underline decoration-sea-deep/40 underline-offset-4 hover:decoration-sea-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sea-deep"
+                className="mt-5 cursor-pointer text-[17px] sm:text-[18px] font-normal text-sea-deep transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sea-deep"
               >
                 {expanded ? "Show less" : "Read full review"}
               </button>
@@ -183,10 +183,15 @@ export default function Reviews() {
         </div>
 
         {/* Original review statistics, in a compact footer rather than cards. */}
-        <div className="mx-auto mt-12 flex max-w-lg flex-wrap justify-center gap-3 border-t border-navy/10 pt-7 text-center sm:mt-16 sm:gap-7">
-          {RATINGS.map((rating) => (
-            <p key={rating.source} className="flex flex-wrap items-baseline justify-center gap-x-2 text-[16px] text-navy/70 md:text-[18px]">
-              <span className="font-semibold text-navy">{rating.source} {rating.value}/5</span>
+        <div className="mx-auto mt-12 flex max-w-4xl flex-col items-center justify-center gap-3 border-t border-navy/10 pt-7 text-center sm:mt-16 md:flex-row md:gap-10">
+        {RATINGS.map((rating) => (
+            <p
+              key={rating.source}
+             className="flex items-baseline justify-center gap-x-2 whitespace-nowrap text-[17px] text-navy/70 md:text-[22px]"
+            >
+              <span className="font-normal text-navy">
+                {rating.source} {rating.value}/5
+              </span>
               <span>· {rating.count} reviews</span>
             </p>
           ))}
