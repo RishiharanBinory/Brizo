@@ -10,10 +10,10 @@ import { AnimatedAnchor } from "./AnimatedButton";
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "Rooms", href: "/#rooms" },
-  {label: "Our Story",href: "/about"},
-  {label: "Activites",href: "/#nearby"},
+  { label: "Our Story", href: "/about" },
+  { label: "Activities", href: "/#nearby" },
   { label: "FAQ", href: "/#faq" },
-  {label: "Offers", href:"/events-offers"},
+  { label: "Offers", href: "/events-offers" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -25,9 +25,6 @@ export default function Navbar() {
   const [activeLink, setActiveLink] = useState("");
 
   const pathname = usePathname();
-
-  // Use a light navbar on separate pages
-  const solidNavbar = scrolled || pathname !== "/";
 
   // Detect page scrolling
   useEffect(() => {
@@ -57,15 +54,8 @@ export default function Navbar() {
 
     updateActiveLink();
 
-    window.addEventListener(
-      "hashchange",
-      updateActiveLink
-    );
-
-    window.addEventListener(
-      "popstate",
-      updateActiveLink
-    );
+    window.addEventListener("hashchange", updateActiveLink);
+    window.addEventListener("popstate", updateActiveLink);
 
     return () => {
       window.removeEventListener(
@@ -88,15 +78,16 @@ export default function Navbar() {
 
   return (
     <header
-      className={`brizo-site-navbar fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solidNavbar
-          ? "bg-white/95 shadow-sm backdrop-blur-md"
-          : "bg-transparent"
-      }`}
+      className={`brizo-site-navbar sticky top-0 z-50 w-full
+        bg-[#faf7f1] text-[#1c1c1c]
+        transition-all duration-300
+        ${scrolled ? "shadow-sm" : ""}
+      `}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8 lg:gap-5">
 
         {/* Logo and hotel name */}
+
         <Link
           href="/"
           onClick={() => handleNavigation("/")}
@@ -112,31 +103,25 @@ export default function Navbar() {
           />
 
           {/* Hotel name and location */}
-          <div
-            className={`flex flex-col transition-colors duration-300 ${
-              solidNavbar
-                ? "text-navy"
-                : "text-white [text-shadow:0_2px_5px_rgba(0,0,0,0.6)]"
-            }`}
-          >
-            <span className="text-[16px] font-semibold leading-tight sm:text-[19px] lg:text-[22px]">
+
+          <div className="flex flex-col text-[#1c1c1c]">
+
+            <span className="text-[16px] font-normal leading-tight sm:text-[19px] lg:text-[22px]">
               Brizo Paradiso Hotel
             </span>
 
-            <span className="mt-1 text-[11px] font-medium leading-tight sm:text-[12px] lg:text-[14px]">
+            <span className="mt-1 text-[11px] font-normal leading-tight sm:text-[12px] lg:text-[14px]">
               Polhena Beach, Sri Lanka
             </span>
+
           </div>
+
         </Link>
 
-        {/* Desktop navigation links */}
-        <nav
-          className={`hidden items-center gap-5 text-[15px] font-medium xl:flex ${
-            solidNavbar
-              ? "text-navy"
-              : "text-white"
-          }`}
-        >
+        {/* Desktop navigation */}
+
+        <nav className="hidden items-center gap-5 text-[15px] font-normal text-[#1c1c1c] xl:flex">
+
           {LINKS.map((link) => {
             const isActive = activeLink === link.href;
 
@@ -149,38 +134,43 @@ export default function Navbar() {
                 }
                 aria-current={
                   isActive
-                    ? link.href === "/contact"
-                      ? "page"
-                      : "location"
+                    ? link.href.includes("#")
+                      ? "location"
+                      : "page"
                     : undefined
                 }
-                className="group relative whitespace-nowrap py-2"
+                className="group relative whitespace-nowrap py-2 transition-colors hover:text-[#bd4926]"
               >
-                {/* Navigation label */}
+
                 <span>{link.label}</span>
 
                 {/* Animated underline */}
+
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-0 left-0 h-[2px] w-full origin-left rounded-full transition-transform duration-300 ease-out motion-reduce:transition-none ${
-                    solidNavbar
-                      ? "bg-navy"
-                      : "bg-white"
-                  } ${
-                    isActive
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                  }`}
+                  className={`absolute bottom-0 left-0
+                    h-[2px] w-full origin-left rounded-full
+                    bg-[#bd4926]
+                    transition-transform duration-300
+                    ease-out motion-reduce:transition-none
+                    ${
+                      isActive
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    }
+                  `}
                 />
+
               </Link>
             );
           })}
+
         </nav>
 
         {/* Book Now and mobile menu */}
+
         <div className="flex shrink-0 items-center gap-3">
 
-          {/* Desktop animated Book Now button */}
           <AnimatedAnchor
             href={
               pathname === "/"
@@ -188,44 +178,40 @@ export default function Navbar() {
                 : ROOMS_URL
             }
             label="Book Now"
-            onClick={() =>
-              handleNavigation(ROOMS_URL)
-            }
+            onClick={() => handleNavigation(ROOMS_URL)}
             className="hidden sm:inline-flex"
           />
 
           {/* Mobile menu toggle */}
+
           <button
             type="button"
-            aria-label={
-              open ? "Close menu" : "Open menu"
-            }
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() =>
               setOpen((previous) => !previous)
             }
-            className={`flex h-10 w-10 items-center justify-center rounded-full xl:hidden ${
-              solidNavbar
-                ? "bg-black/5 text-navy"
-                : "bg-white/15 text-white backdrop-blur"
-            }`}
+            className="flex h-10 w-10 items-center justify-center
+              rounded-full bg-black/5 text-[#1c1c1c] xl:hidden"
           >
-            {open ? (
-              <X size={22} />
-            ) : (
-              <Menu size={22} />
-            )}
+
+            {open ? <X size={22} /> : <Menu size={22} />}
+
           </button>
+
         </div>
+
       </div>
 
       {/* Mobile navigation menu */}
+
       {open && (
         <nav
           id="mobile-navigation"
           className="mx-5 mb-4 rounded-2xl bg-white p-4 shadow-lg xl:hidden"
         >
+
           {LINKS.map((link) => {
             const isActive = activeLink === link.href;
 
@@ -238,32 +224,45 @@ export default function Navbar() {
                 }
                 aria-current={
                   isActive
-                    ? link.href === "/contact"
-                      ? "page"
-                      : "location"
+                    ? link.href.includes("#")
+                      ? "location"
+                      : "page"
                     : undefined
                 }
-                className="group block rounded-lg px-3 py-3 text-[16px] font-medium text-navy transition-colors hover:bg-cream"
+                className="group block rounded-lg px-3 py-3
+                  text-[16px] font-normal text-[#1c1c1c]
+                  transition-colors hover:bg-[#faf7f1]"
               >
+
                 <span className="relative inline-block pb-1">
 
                   {link.label}
 
                   {/* Mobile underline */}
+
                   <span
                     aria-hidden="true"
-                    className={`absolute bottom-0 left-0 h-[2px] w-full origin-left rounded-full bg-navy transition-transform duration-300 motion-reduce:transition-none ${
-                      isActive
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
-                    }`}
+                    className={`absolute bottom-0 left-0
+                      h-[2px] w-full origin-left rounded-full
+                      bg-[#bd4926]
+                      transition-transform duration-300
+                      motion-reduce:transition-none
+                      ${
+                        isActive
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                      }
+                    `}
                   />
+
                 </span>
+
               </Link>
             );
           })}
 
-          {/* Mobile animated Book Now button */}
+          {/* Mobile Book Now button */}
+
           <AnimatedAnchor
             href={
               pathname === "/"
@@ -271,13 +270,13 @@ export default function Navbar() {
                 : ROOMS_URL
             }
             label="Book Now"
-            onClick={() =>
-              handleNavigation(ROOMS_URL)
-            }
+            onClick={() => handleNavigation(ROOMS_URL)}
             className="mt-3 flex w-full"
           />
+
         </nav>
       )}
+
     </header>
   );
 }
