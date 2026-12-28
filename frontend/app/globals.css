@@ -477,7 +477,7 @@ body:has(.brizo-hero-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
   animation: brizo-word-enter 450ms cubic-bezier(.22,1,.36,1) both;
   animation-delay: calc(980ms + var(--word-index, 0) * 20ms);
 }
-.brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-cta {
+.brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-cta-wrap {
   animation: brizo-fade-up 600ms cubic-bezier(.22,1,.36,1) 1690ms both;
 }
 .brizo-hero-hero[data-intro-phase="reveal"] .brizo-hero-location {
@@ -752,5 +752,132 @@ body :where(*):not(:where(
     opacity: 1;
     translate: none;
     transition: none;
+  }
+}
+/* Island Postcards — append to app/globals.css */
+.guest-postcards {
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+.guest-postcards-heading {
+  margin: 0 0 2.5rem;
+  text-align: center;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.16;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.guest-postcards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.guest-postcard {
+  --tilt: -1.5deg;
+  --offset: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0.5rem 0.65rem 1.1rem;
+  background: #fffaf0;
+  border: 1px solid #d5cbb8;
+  outline: 1px solid #ded5c4;
+  outline-offset: -5px;
+  box-shadow: 2px 4px 10px rgba(79, 71, 49, 0.09);
+  transform: translateY(var(--offset)) rotate(var(--tilt));
+  transition: transform 400ms ease;
+}
+
+.guest-postcard:nth-child(even) {
+  --tilt: 1.5deg;
+  --offset: 6px;
+}
+
+.guest-postcard::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(133, 151, 134, 0.35);
+  pointer-events: none;
+}
+
+.guest-postcard-art {
+  width: 100%;
+  max-width: 14rem;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  background-image: url("/images/travel/marine-illustrations.webp");
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  mix-blend-mode: multiply;
+  transition: transform 400ms ease;
+}
+
+.guest-postcard-art--turtle { background-position: 0 0; }
+.guest-postcard-art--dolphin { background-position: 0 100%; }
+.guest-postcard-art--wave { background-position: 100% 100%; }
+
+.guest-postcard-art--seahorses {
+  background-image: url("/images/travel/seahorses.webp");
+  background-size: contain;
+  background-position: center;
+}
+
+.guest-postcard-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2em;
+  margin: 0;
+  padding: 0.25rem;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(0.95rem, 2vw, 1.35rem);
+  line-height: 1.3;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  .guest-postcards {
+    padding: 5rem 2.5rem 5.5rem;
+  }
+  .guest-postcards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .guest-postcard {
+    --tilt: -3deg;
+    padding: 0.65rem 0.75rem 1.2rem;
+  }
+  .guest-postcard:nth-child(2) { --tilt: 2deg; --offset: 9px; }
+  .guest-postcard:nth-child(3) { --tilt: -2deg; }
+  .guest-postcard:nth-child(4) { --tilt: 3deg; --offset: 9px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guest-postcard:hover {
+    transform: translateY(-6px) rotate(0deg);
+  }
+  .guest-postcard:hover .guest-postcard-art {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guest-postcard, .guest-postcard-art {
+    transition: none;
+  }
+  .guest-postcard:hover, .guest-postcard:hover .guest-postcard-art {
+    transform: none;
   }
 }

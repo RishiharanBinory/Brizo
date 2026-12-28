@@ -53,10 +53,10 @@ const FACILITIES = [
 ];
 
 const GUESTS = [
-  "Family holidays",
-  "Romantic stays",
-  "Solo travel",
-  "Digital nomad work holidays",
+  { title: "Family holidays", artwork: "turtle" },
+  { title: "Romantic stays", artwork: "seahorses" },
+  { title: "Solo travel", artwork: "dolphin" },
+  { title: "Digital nomad work holidays", artwork: "wave" },
 ];
 
 const bookingHref = BOOKING_URL.startsWith("#")
@@ -287,35 +287,29 @@ export default function AboutPage() {
         </div>
 
       </section>
+        {/* Guest types — Island Postcards */}
+        <section id="guests" className="guest-postcards bg-cream">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="guest-postcards-heading font-display">
+              Whichever way you travel
+            </h2>
 
-      {/* Guest types */}
-      <section
-        id="guests"
-        className="bg-cream px-5 py-12 sm:px-8 md:py-20 lg:px-10"
-      >
+            <ul className="guest-postcards-grid">
+              {GUESTS.map(({ title, artwork }) => (
+                <li key={title} className="guest-postcard">
+                  <div
+                    aria-hidden="true"
+                    className={`guest-postcard-art guest-postcard-art--${artwork}`}
+                  />
 
-        <div className="mx-auto max-w-6xl">
-
-          <h2 className="text-center font-display text-[38px] leading-tight md:text-[52px]">
-            Whichever way you travel
-          </h2>
-
-          <ul className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-5">
-
-            {GUESTS.map((guest) => (
-              <li
-                key={guest}
-                className="flex min-h-[100px] items-center justify-center rounded-[20px] bg-white px-4 py-5 text-center font-display text-[23px] leading-tight md:min-h-[124px] md:text-[28px]"
-              >
-                {guest}
-              </li>
-            ))}
-
-          </ul>
-
-        </div>
-
-      </section>
+                  <p className="guest-postcard-label font-display">
+                    {title}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
             {/* Closing statement and booking */}
       <section className="bg-sand px-5 py-12 text-navy md:px-10 md:py-16">

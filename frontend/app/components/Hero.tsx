@@ -5,7 +5,7 @@ import {
   useCallback, useEffect, useId, useRef, useState, type CSSProperties,
 } from "react";
 import { maskContours, type Contour } from "./hero-mask-data";
-
+import { AnimatedLink } from "./AnimatedButton";
 type HeroProps = {
   imageSrc?: string;
   ctaHref?: string;
@@ -268,9 +268,12 @@ export default function Hero({
           <p className="brizo-hero-description">
             <RevealWords text={DESCRIPTION} />
           </p>
-          <a className="brizo-hero-cta" href={ctaHref}>
-            Explore your stay <span aria-hidden="true">↗</span>
-          </a>
+          <div className="brizo-hero-cta-wrap">
+          <AnimatedLink
+            href={ctaHref}
+            label="Explore your stay"
+          />
+          </div>
         </div>
         <span className="brizo-hero-location">Southern coast · Sri Lanka</span>
       </section>
