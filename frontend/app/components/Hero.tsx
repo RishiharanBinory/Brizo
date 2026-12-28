@@ -150,7 +150,7 @@ export default function Hero() {
         {/* Heading */}
 
         <h1 className="brizo-hero-title">
-          A boutique hotel near Matara,
+          A boutique hotel near Matara
 
           <span className="brizo-hero-highlight">
             Polhena Beach
