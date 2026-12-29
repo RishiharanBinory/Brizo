@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatedAnchor } from "./AnimatedButton";
 import { maskContours, type Contour } from "./hero-mask-data";
 import { Star } from "lucide-react";
@@ -9,6 +9,8 @@ import { Star } from "lucide-react";
 type Phase = "mask" | "reveal" | "ready";
 
 const MASK_DURATION = 4750;
+// Must exceed the longest cinematic delay + duration in globals.css.
+const HERO_REVEAL_DURATION = 2200;
 const FINAL_OPEN_AT = 4020;
 const PHOTO_FADE_START = 3780;
 const PALETTE = [[250, 247, 241], [250, 247, 241], [250, 247, 241]] as const;
@@ -120,18 +122,6 @@ function openingFrame(ms: number, w: number, h: number) {
   return { d: toPath(points) + extra, size, color };
 }
 
-function RevealWords({ text, offset = 0 }: { text: string; offset?: number }) {
-  return <>{text.split(" ").map((word, index) => (
-    <span key={index}>
-      {index > 0 ? " " : ""}
-      <span className="brizo-reveal-word"
-        style={{ "--word-index": offset + index } as CSSProperties}>
-        <span className="brizo-reveal-word-inner">{word}</span>
-      </span>
-    </span>
-  ))}</>;
-}
-
 const photos = [
   { src: "/images/hero/beach.webp", alt: "Polhena Beach", type: "beach" },
   { src: "/images/hero/room.webp", alt: "Boutique hotel accommodation", type: "room" },
@@ -189,7 +179,7 @@ export default function Hero({
     window.scrollTo({ top: 0, behavior: "instant" });
 
     let raf = 0, timeout = 0, startAt: number | null = null;
-    let started = false, cancelled = false, revealStarted = false;
+    let started = false, cancelled = false;
 
     function paint(ms: number) {
       const svg = svgRef.current;
@@ -221,15 +211,11 @@ export default function Hero({
       if (startAt === null) startAt = now;
       const elapsed = Math.min(MASK_DURATION, now - startAt);
       paint(elapsed);
-      // The real hero begins its staggered reveal while the SVG opens.
-      // The mask continues running independently of the hero phase.
-      if (!revealStarted && elapsed >= FINAL_OPEN_AT) {
-        revealStarted = true;
-        setPhase("reveal");
-      }
-
+      // Keep the original mask animation intact. Reveal the hero only
+      // after the final SVG frame has completed.
       if (elapsed >= MASK_DURATION) {
         setIntroActive(false);
+        setPhase("reveal");
       } else {
         raf = requestAnimationFrame(tick);
       }
@@ -268,7 +254,7 @@ export default function Hero({
 
   useEffect(() => {
     if (phase !== "reveal") return;
-    const timeout = window.setTimeout(finishIntro, 2350);
+    const timeout = window.setTimeout(finishIntro, HERO_REVEAL_DURATION);
     return () => window.clearTimeout(timeout);
   }, [phase, finishIntro]);
 
@@ -325,13 +311,13 @@ export default function Hero({
           <p className="brizo-hero-location">Polhena Beach, Sri Lanka</p>
           <h1 className="brizo-hero-title" aria-label={TITLE + " " + HIGHLIGHT}>
             <span aria-hidden="true" className="brizo-intro-title-line">
-              <RevealWords text={TITLE} />
+              {TITLE}
             </span>
             <span className="brizo-hero-highlight" aria-hidden="true">
-              <RevealWords text={HIGHLIGHT} offset={TITLE.split(" ").length} />
+              {HIGHLIGHT}
             </span>
           </h1>
-          <p className="brizo-hero-description"><RevealWords text={DESCRIPTION} /></p>
+          <p className="brizo-hero-description">{DESCRIPTION}</p>
           <div className="brizo-intro-button-wrap">
           <AnimatedAnchor
             href={ctaHref}

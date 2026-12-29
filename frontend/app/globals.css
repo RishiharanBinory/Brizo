@@ -1070,58 +1070,101 @@ body:has(.brizo-hero[data-intro-phase="mask"]) .brizo-site-navbar {
   pointer-events: none;
 }
 
-/* Keep clipping limited to the entrance animation. */
-.brizo-hero .brizo-reveal-word,
-.brizo-hero .brizo-reveal-word-inner {
-  display: inline;
-  padding: 0;
-  margin: 0;
-  overflow: visible;
-  vertical-align: baseline;
-}
-.brizo-hero[data-intro-phase="reveal"] .brizo-reveal-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding: 0 .025em .1em;
-  margin-bottom: -.1em;
-}
-.brizo-hero[data-intro-phase="reveal"] .brizo-reveal-word-inner {
-  display: inline-block;
+/* ========================================
+   CINEMATIC HERO REVEAL (AFTER INTRO ONLY)
+======================================== */
+
+.brizo-hero {
+  --hero-reveal-ease: cubic-bezier(.22, 1, .36, 1);
+  --hero-text-duration: 750ms;
+  --hero-photo-duration: 850ms;
+
+  /* Each element's delay can be adjusted independently. */
+  --hero-location-delay: 0ms;
+  --hero-title-delay: 100ms;
+  --hero-highlight-delay: 230ms;
+  --hero-description-delay: 380ms;
+  --hero-decoration-delay: 300ms;
+  --hero-button-delay: 520ms;
+  --hero-rating-delay: 640ms;
+  --hero-center-photo-delay: 720ms;
+  --hero-inner-photo-delay: 850ms;
+  --hero-outer-photo-delay: 980ms;
+  --hero-mobile-gallery-delay: 720ms;
 }
 
-@keyframes brizo-new-word-enter {
-  from { transform: translateY(120%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+/* Keep the title's layout consistent during and after the reveal. */
+.brizo-hero .brizo-intro-title-line {
+  display: block;
 }
-@keyframes brizo-new-fade-up {
-  from { opacity: 0; transform: translateY(22px); }
+
+@keyframes brizo-cinematic-text-enter {
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+@keyframes brizo-cinematic-photo-enter {
+  from { opacity: 0; transform: translateY(28px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes brizo-new-nav-enter {
   from { opacity: 0; transform: translateY(-24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 body:has(.brizo-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
-  animation: brizo-new-nav-enter 680ms cubic-bezier(.22,1,.36,1) 250ms both;
+  animation: brizo-new-nav-enter 680ms cubic-bezier(.22, 1, .36, 1) 0ms both;
 }
-.brizo-hero[data-intro-phase="reveal"] :is(.brizo-hero-location, .brizo-seashell, .brizo-coral) {
-  animation: brizo-new-fade-up 500ms cubic-bezier(.22,1,.36,1) 270ms both;
+
+.brizo-hero[data-intro-phase="reveal"] :is(
+  .brizo-hero-location,
+  .brizo-intro-title-line,
+  .brizo-hero-highlight,
+  .brizo-hero-description,
+  .brizo-seashell,
+  .brizo-coral,
+  .brizo-hero-button,
+  .brizo-google-rating
+) {
+  animation: brizo-cinematic-text-enter
+    var(--hero-text-duration) var(--hero-reveal-ease)
+    var(--hero-element-delay, 0ms) both;
 }
-.brizo-hero[data-intro-phase="reveal"] h1 .brizo-reveal-word-inner {
-  animation: brizo-new-word-enter 640ms cubic-bezier(.22,1,.36,1) both;
-  animation-delay: calc(370ms + var(--word-index, 0) * 75ms);
+
+.brizo-hero-location { --hero-element-delay: var(--hero-location-delay); }
+.brizo-intro-title-line { --hero-element-delay: var(--hero-title-delay); }
+.brizo-hero-highlight { --hero-element-delay: var(--hero-highlight-delay); }
+.brizo-hero-description { --hero-element-delay: var(--hero-description-delay); }
+.brizo-seashell, .brizo-coral { --hero-element-delay: var(--hero-decoration-delay); }
+.brizo-hero-button { --hero-element-delay: var(--hero-button-delay); }
+.brizo-google-rating { --hero-element-delay: var(--hero-rating-delay); }
+
+/* Desktop: reveal the main hotel photograph, then its neighboring
+   photographs, and finally the two outside photographs. */
+.brizo-hero[data-intro-phase="reveal"] .brizo-desktop-gallery .brizo-photo {
+  transform-origin: center bottom;
+  animation: brizo-cinematic-photo-enter
+    var(--hero-photo-duration) var(--hero-reveal-ease)
+    var(--hero-photo-delay, var(--hero-center-photo-delay)) both;
 }
-.brizo-hero[data-intro-phase="reveal"] .brizo-hero-description .brizo-reveal-word-inner {
-  animation: brizo-new-word-enter 450ms cubic-bezier(.22,1,.36,1) both;
-  animation-delay: calc(980ms + var(--word-index, 0) * 20ms);
+
+.brizo-hero .brizo-photo-hotel {
+  --hero-photo-delay: var(--hero-center-photo-delay);
 }
-.brizo-hero[data-intro-phase="reveal"] .brizo-intro-button-wrap {
-  animation: brizo-new-fade-up 600ms cubic-bezier(.22,1,.36,1) 1550ms both;
+.brizo-hero :is(.brizo-photo-room, .brizo-photo-dining) {
+  --hero-photo-delay: var(--hero-inner-photo-delay);
 }
-.brizo-hero[data-intro-phase="reveal"] :is(.brizo-desktop-gallery, .brizo-mobile-gallery) {
-  animation: brizo-new-fade-up 650ms cubic-bezier(.22,1,.36,1) 1050ms both;
+.brizo-hero :is(.brizo-photo-beach, .brizo-photo-turtle) {
+  --hero-photo-delay: var(--hero-outer-photo-delay);
+}
+
+/* Mobile: reveal the gallery as a single block without changing
+   the slider's scrolling, active photo or pagination behavior. */
+.brizo-hero[data-intro-phase="reveal"] .brizo-mobile-gallery {
+  animation: brizo-cinematic-photo-enter
+    var(--hero-photo-duration) var(--hero-reveal-ease)
+    var(--hero-mobile-gallery-delay) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
