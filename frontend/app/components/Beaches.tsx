@@ -21,7 +21,7 @@ const MIDDLE = Math.floor(BEACHES.length / 2); // the centre card (Madiha Beach)
 const fadeStops = (rgb: string) =>
   `rgba(${rgb},0) 0%, rgba(${rgb},0.02) 20%, rgba(${rgb},0.08) 38%, rgba(${rgb},0.22) 55%, rgba(${rgb},0.5) 72%, rgba(${rgb},0.82) 88%, rgb(${rgb}) 100%`;
 
-const TOP_RGB = "245,239,227"; // #f5efe3 (section above)
+const TOP_RGB = "255,255,255"; // #f5efe3 (section above)
 const BOTTOM_RGB = "255,255,255"; // #ffffff (section below)
 
 // Photo + name. Used by both the phone grid and the desktop fan.
@@ -46,7 +46,7 @@ export default function Beaches() {
   return (
     <section
       id="beaches"
-      className="relative overflow-hidden bg-[#315752] px-5 pb-32 pt-32 md:pb-44 md:pt-44"
+      className="relative overflow-hidden bg-[#315752] px-5"
     >
       <img
         src="/images/nattu-adnan-atSUvc1hMwk-unsplash.jpg"

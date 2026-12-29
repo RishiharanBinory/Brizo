@@ -1,89 +1,72 @@
-// app/components/BookingStrip.tsx
-// Endless moving strip of the booking / review sites that list Brizo Paradiso.
-// Style 1: logo ticker. Hover pauses it. On mobile it becomes a swipeable row.
+import Image from "next/image";
 
-import type { CSSProperties } from "react";
-
-// 1. Keep only the sites that really list Brizo Paradiso.
-// 2. Paste your page link into href (leave "" to show it without a link).
-// 3. To use an official logo, save the file in /public/logos/ and set
-//    logo: "/logos/booking.svg". Without a logo, the name is shown as text.
 const SITES = [
-  { name: "Booking.com", href: "", color: "#003580", logo: "" },
-  { name: "Tripadvisor", href: "", color: "#00a680", logo: "" },
-  { name: "Google", href: "", color: "#4285f4", logo: "" },
-  { name: "Airbnb", href: "", color: "#ff5a5f", logo: "" },
-  { name: "Agoda", href: "", color: "#5c4bd9", logo: "" },
-  { name: "Expedia", href: "", color: "#e8a800", logo: "" },
-  { name: "Trip.com", href: "", color: "#287dfa", logo: "" },
-  { name: "Hotels.com", href: "", color: "#d32f2f", logo: "" },
+  {
+    name: "Booking.com",
+    logo: "/logos/booking.png",
+    href: "https://www.booking.com/hotel/lk/brizo-paradiso-boutique.html",
+    label: "Book your stay",
+  },
+  {
+    name: "Tripadvisor",
+    logo: "/logos/tripadvisor.png",
+    href: "https://www.tripadvisor.com/Hotel_Review-g946553-d34074109-Reviews-Brizo_Paradiso-Matara_Southern_Province.html",
+    label: "5.0/5 · 2 reviews",
+  },
+  {
+    name: "Google",
+    logo: "/logos/google.png",
+    href: "https://www.google.com/travel/hotels/entity/CgsItuiC37eR1OulARAB",
+    label: "5.0/5 · 104 reviews",
+  },
+  {
+    name: "Agoda",
+    logo: "/logos/agoda.png",
+    href: "https://www.agoda.com/en-sg/brizo-paradiso-boutique-hotel/hotel/matara-lk.html",
+    label: "Book your stay",
+  },
 ];
-
-function Site({
-  site,
-  dup = false,
-}: {
-  site: (typeof SITES)[number];
-  dup?: boolean;
-}) {
-  const style = { "--brand": site.color } as CSSProperties;
-  const content = site.logo ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={site.logo} alt={site.name} className="h-7 w-auto" />
-  ) : (
-    <span className="whitespace-nowrap text-2xl font-bold tracking-tight">
-      {site.name}
-    </span>
-  );
-
-  const base =
-    "text-navy/55 transition-colors duration-300 hover:text-[var(--brand)] focus-visible:text-[var(--brand)]";
-
-  return site.href ? (
-    <a
-      href={site.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      tabIndex={dup ? -1 : undefined}
-      style={style}
-      className={base}
-      aria-label={`Brizo Paradiso on ${site.name}`}
-    >
-      {content}
-    </a>
-  ) : (
-    <span style={style} className={base}>
-      {content}
-    </span>
-  );
-}
 
 export default function BookingStrip() {
   return (
-    <section
-      aria-label="Find Brizo Paradiso on these booking sites"
-        className="bg-white py-8 md:py-10"
+    <div
+      aria-label="Find Brizo Paradiso on these platforms"
+      className="brizo-section-content border-t border-navy/10 pt-8"
     >
-      <p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy/50">
+      <p className="mb-6 text-center text-navy">
         Also find us on
       </p>
 
-      <div className="booking-strip">
-        <div className="booking-track">
-          <div className="booking-group">
-            {SITES.map((s) => (
-              <Site key={s.name} site={s} />
-            ))}
-          </div>
+      <div className="mx-auto grid max-w-3xl grid-cols-2 gap-8 md:grid-cols-4">
+        {SITES.map((site) => (
+          <a
+            key={site.name}
+            href={site.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Brizo Paradiso on ${site.name}: ${site.label}`}
+            className="group flex flex-col items-center gap-3 text-center
+              focus-visible:outline-2 focus-visible:outline-offset-4
+              focus-visible:outline-sea-deep"
+          >
+            <Image
+              src={site.logo}
+              alt=""
+              width={48}
+              height={48}
+              className="h-10 w-10 object-contain transition-transform
+                duration-300 group-hover:-translate-y-1
+                motion-reduce:transform-none md:h-12 md:w-12"
+            />
 
-          {/* Second copy makes the loop endless. Hidden from screen readers. */}
-          <div className="booking-group booking-duplicate" aria-hidden="true">
-            {SITES.map((s) => (
-              <Site key={`dup-${s.name}`} site={s} dup />
-            ))}
-          </div>
-        </div>
+            <span className="text-[14px] text-navy/70
+              transition-colors group-hover:text-sea-deep md:text-[16px]"
+            >
+              {site.label}
+            </span>
+          </a>
+        ))}
       </div>
-    </section>
+    </div>
   );
 }

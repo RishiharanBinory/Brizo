@@ -9,8 +9,6 @@ import {
   ChevronRight,
   UserRound,
 } from "lucide-react";
-
-import { SnorkelMask } from "./Doodles";
 import { BOOKING_URL } from "./booking";
 import { AnimatedLink } from "./AnimatedButton";
 
@@ -273,19 +271,20 @@ export default function Rooms() {
   return (
     <section
       id="rooms"
-      className="relative bg-sand px-5 py-20 md:px-10 md:py-28"
+      className="relative bg-paper"
     >
       <div className="mx-auto max-w-6xl">
 
-        {/* Section heading */}
-        <div className="relative flex items-end justify-between gap-6">
-          <h2 className="font-display text-[38px] leading-[1.08] md:text-[56px]">
-            Our aesthetically
-            <br className="hidden sm:block" /> designed rooms
-          </h2>
+     {/* Section heading */}
+      <div className="brizo-rooms-heading mx-auto text-center">
+        <h2 className="font-display leading-tight text-navy">
+          Our aesthetically designed rooms
+        </h2>
 
-          <SnorkelMask className="hidden h-20 w-24 shrink-0 -rotate-6 text-navy sm:block md:h-24 md:w-28" />
-        </div>
+        <p className="mt-4 text-navy/70">
+          Find the perfect space for your coastal escape.
+        </p>
+      </div>
 
         {/* Rooms layout */}
         <div className="brizo-section-content grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -324,11 +323,11 @@ export default function Rooms() {
                       </span>
 
                       <span
-                        className="mt-2 flex items-center gap-1.5 text-[14px] text-navy/60"
+                        className="mt-2 flex items-center gap-2 text-[16px] md:text-[18px] text-navy/60"
                         aria-label={`Capacity: ${r.sleeps} guests`}
                       >
                         <UserRound
-                          size={16}
+                          size={20}
                           strokeWidth={1.6}
                         />
 
@@ -338,7 +337,7 @@ export default function Rooms() {
 
                     {/* Price and arrows */}
                     <span className="flex shrink-0 items-center gap-3">
-                      <span className="whitespace-nowrap text-[14px] font-semibold tabular-nums">
+                     <span className="whitespace-nowrap text-[16px] md:text-[18px] font-semibold tabular-nums">
                         LKR {r.price.toLocaleString("en-LK")}{" "}
 
                         <span className="font-normal text-navy/60">

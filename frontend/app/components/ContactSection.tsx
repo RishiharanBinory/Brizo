@@ -7,7 +7,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact-preview"
-      className="bg-white px-5 py-12 sm:px-8 md:px-12 md:py-20 lg:px-16"
+      className="bg-white "
     >
       {/* Rounded image container */}
       <div className="relative mx-auto flex min-h-[500px] max-w-7xl items-center justify-center overflow-hidden rounded-[24px] px-6 py-20 md:min-h-[650px] md:rounded-[32px]">

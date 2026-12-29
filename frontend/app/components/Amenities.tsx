@@ -3,8 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { PointerEvent, KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-
+import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
 type Amenity = {
   title: string;
   body: string;
@@ -258,6 +257,28 @@ export default function Amenities() {
       performance.now() + RESUME_DELAY;
   }
 
+function moveAmenity(direction: number) {
+  const slider = sliderRef.current;
+
+  if (!slider) return;
+
+  const card = groupRef.current
+    ?.firstElementChild as HTMLElement | null;
+
+  const distance = (card?.offsetWidth ?? 280) + 24;
+
+  resumeAfter.current = performance.now() + RESUME_DELAY;
+
+  slider.scrollLeft = normalizePosition(slider.scrollLeft);
+
+  slider.scrollTo({
+    left: slider.scrollLeft + direction * distance,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+  });
+}
+
   {/* Keyboard navigation without visible buttons */}
   function handleKeyDown(
     event: KeyboardEvent<HTMLDivElement>
@@ -297,7 +318,7 @@ export default function Amenities() {
   return (
     <section
       id="amenities"
-      className="overflow-hidden bg-cream py-20 md:py-28"
+      className="overflow-hidden bg-paper"
     >
 
       {/* Section heading */}
@@ -408,9 +429,40 @@ export default function Amenities() {
               />
             ))}
           </div>
-
         </div>
-      </div>
+         </div>
+
+            {/* Amenities navigation buttons */}
+
+         <div className="mt-6 flex items-center justify-center gap-3">
+
+        <button
+          type="button"
+          aria-label="Previous amenity"
+          onClick={() => moveAmenity(-1)}
+          className="flex h-11 w-11 items-center justify-center
+            rounded-full border border-navy/30 bg-white
+            text-black transition-colors duration-300
+            hover:border-[#17A9BF] hover:bg-[#17A9BF]
+            hover:text-white"
+        >
+          <ArrowLeft size={20} strokeWidth={1.8} />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Next amenity"
+          onClick={() => moveAmenity(1)}
+          className="flex h-11 w-11 items-center justify-center
+            rounded-full border border-navy/30 bg-white
+            text-black transition-colors duration-300
+            hover:border-[#17A9BF] hover:bg-[#17A9BF]
+            hover:text-white"
+        >
+          <ArrowRight size={20} strokeWidth={1.8} />
+        </button>
+
+          </div>
 
     </section>
   );

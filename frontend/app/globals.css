@@ -43,56 +43,6 @@ body {
   display: none;
 }
 
-/* Amenities auto-scrolling slider */
-@keyframes amenities-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.amenities-slider {
-  width: 100%;
-  overflow: hidden;
-}
-
-.amenities-track {
-  display: flex;
-  width: max-content;
-  animation: amenities-scroll 35s linear infinite;
-}
-
-.amenities-group {
-  display: flex;
-  flex-shrink: 0;
-  gap: 24px;
-  padding-right: 24px;
-}
-
-.amenities-slider:hover .amenities-track,
-.amenities-slider:focus-within .amenities-track {
-  animation-play-state: paused;
-}
-
-/* On mobile (or reduced motion) it becomes a normal swipeable row */
-@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
-  .amenities-slider {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-  .amenities-track {
-    animation: none;
-  }
-  .amenities-group {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  .amenities-group article {
-    scroll-snap-align: center;
-  }
-  .amenities-duplicate {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -227,66 +177,7 @@ body {
   }
 }
 
-/* ========================================
-   BOOKING SITES STRIP
-======================================== */
-
-@keyframes booking-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.booking-strip {
-  width: 100%;
-  overflow: hidden;
-  /* soft fade on the left and right edges */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.booking-track {
-  display: flex;
-  width: max-content;
-  animation: booking-scroll 30s linear infinite;
-}
-
-.booking-group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 56px;
-  padding-right: 56px;
-}
-
-.booking-strip:hover .booking-track,
-.booking-strip:focus-within .booking-track {
-  animation-play-state: paused;
-}
-
-/* On mobile (or reduced motion) it becomes a normal swipeable row */
-@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
-  .booking-strip {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-    scrollbar-width: none;
-  }
-  .booking-strip::-webkit-scrollbar {
-    display: none;
-  }
-  .booking-track {
-    animation: none;
-  }
-  .booking-group {
-    padding-left: 20px;
-  }
-  .booking-duplicate {
-    display: none;
-  }
-}
-
-
-/* Local font retained for review typography. */
+/* Local font retained for review quotation-mark artwork and older components. */
 @font-face {
   font-family: "Brizo Hero Display";
   src: url("/fonts/brizo-hero-display.ttf") format("truetype");
@@ -326,130 +217,223 @@ body {
 
 
 /* =========================================
-   GLOBAL HEADING TYPOGRAPHY
+   GLOBAL CONTENT TYPOGRAPHY
+   Reuse the hero's existing font variables.
+   The hero and both intro containers are excluded.
 ========================================= */
 
-/* Main headings. Exclude the existing hero and opening animation. */
-:is(h1, h2):not(.brizo-hero-intro *, .brizo-hero *) {
-  font-family: var(--font-heading);
-  font-style: normal;
+body {
+  --brizo-heading-size: 32px;
+  --brizo-subheading-size: 22px;
+  --brizo-copy-size: clamp(15px, 1.2vw, 18px);
+  --brizo-copy-leading: 1.55;
 }
 
-/* Subheadings and card titles. */
-:is(h3, h4, h5, h6):not(.brizo-hero-intro *, .brizo-hero *) {
-  font-family: var(--font-subheading);
-  font-style: normal;
+/* Match the hero description's mobile typography. */
+@media (max-width: 767px) {
+  body {
+    --brizo-copy-size: 15px;
+    --brizo-copy-leading: 1.6;
+  }
 }
 
-/* Consistent paragraphs and form controls across all pages. */
-:is(p, button, input, select, textarea):not(
-  .brizo-hero-intro *, .brizo-hero *
-) {
+@media (min-width: 768px) {
+  body {
+    --brizo-heading-size: 40px;
+    --brizo-subheading-size: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    --brizo-heading-size: 48px;
+    --brizo-subheading-size: 28px;
+  }
+}
+
+/* Main page and section headings: one consistent responsive size.
+   Use brizo-section-heading for a visual heading implemented as a span or p. */
+:is(h1, h2, .brizo-section-heading, .guest-postcards-heading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+  font-family: var(--font-hero-serif, Georgia), serif;
+  font-size: var(--brizo-heading-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.15;
+}
+
+/* Card titles and subheadings retain a smaller hierarchy. */
+:is(h3, h4, h5, h6, .brizo-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+  font-family: var(--font-hero-serif, Georgia), serif;
+  font-size: var(--brizo-subheading-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+/* Room names */
+
+#rooms button .font-display,
+#rooms h3 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: var(--brizo-subheading-size);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Keep the existing heading-family utilities for non-semantic titles. */
+:is(.font-heading, .font-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+  font-family: var(--font-hero-serif, Georgia), serif;
+}
+
+/* Descriptive paragraphs use the exact hero description typography.
+   Keep compact labels, pricing metadata and visual headings separate.
+   Apply brizo-meta to any additional intentional small label or price.
+   Apply brizo-copy to a non-p element that contains regular description text. */
+:is(p, .brizo-copy):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *):not(:where(
+  .brizo-meta, .brizo-price, .brizo-section-heading, .brizo-subheading,
+  .guest-postcards-heading, .guest-postcard-label, .sr-only, .text-xs,
+  .uppercase, figcaption *, footer p.font-display,
+  #rooms p:has(> .tabular-nums), #rooms p.text-\[13px\],
+  #reviews p.text-\[13px\]
+)) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: var(--brizo-copy-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: var(--brizo-copy-leading);
+}
+
+/* Preserve the existing font family of buttons and form controls.
+   Only their button text size is changed below. */
+:is(button, input, select, textarea):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
   font-family: var(--font-body);
   font-style: normal;
 }
 
-/* Light, upright typography throughout the site. This unlayered rule
-   overrides older Tailwind font-bold, font-semibold and italic utilities.
-   The current hero and opening animation remain untouched. */
+/* Text buttons and CTA links match the hero description's responsive size.
+   The hero CTA stays at its original 16px. Keep icons and flip animation. */
+:is(button, .animated-button, [role="button"], a.rounded-full, .brizo-button,
+    input[type="submit"], input[type="button"], input[type="reset"]):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+  font-size:16px;
+}
+
+/* FAQ question text has explicit Tailwind sizing inside the button. */
+#faq button[id^="faq-question-"] > .flex-1 {
+  font-size: var(--brizo-copy-size);
+}
+
+/* Keep the existing light, upright appearance outside the hero and intro. */
 body :where(*):not(:where(
   .brizo-hero-intro, .brizo-hero-intro *,
+  .brizo-new-intro, .brizo-new-intro *,
   .brizo-hero, .brizo-hero *
 )) {
   font-weight: 400;
   font-style: normal;
 }
 
-/* Guest reviews: lighter type and a more compact readable size.
-   The component has an inline font-family, so this targeted override is needed. */
-#reviews :is(h2, h3, p, blockquote, figcaption, button) {
-  font-family: var(--font-body);
-  font-style: normal;
-  font-weight: 400;
-}
-
-#reviews blockquote {
-  min-height: clamp(150px, 16vw, 220px);
-}
-
-#reviews blockquote p {
-  font-family: var(--font-body) !important;
-  font-weight: 300;
-  font-size: clamp(18px, 2.2vw, 30px);
-  line-height: 1.45;
-  letter-spacing: 0;
-}
-
-/* Keep all non-hero text upright, including older italic utility classes. */
-:is(.italic, em, i):not(.brizo-hero-intro *, .brizo-hero *) {
+:is(.italic, em, i):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
   font-style: normal;
 }
 
-/* Explicit typography utilities for visually titled elements that aren't
-   semantic headings, when needed in a component. */
-.font-heading:not(.brizo-hero-intro *, .brizo-hero *) {
-  font-family: var(--font-heading);
-}
-
-.font-subheading:not(.brizo-hero-intro *, .brizo-hero *) {
-  font-family: var(--font-subheading);
-}
-
-/* Room names are span elements inside selection buttons. */
-#rooms button .font-display {
-  font-family: var(--font-subheading);
+/* These existing footer titles are visually headings but use p tags. */
+footer p.font-display {
+  font-family: var(--font-hero-serif, Georgia), serif;
+  font-size: var(--brizo-heading-size);
+  line-height: 1.15;
 }
 
 /* =========================================
-   COMMON SECTION SPACING
+   HOMEPAGE SECTION SPACING — INDIVIDUAL CONTROLS
+
+   Default gap between adjacent sections:
+   Mobile (up to 767px): 88px = 44px + 44px.
+   Large desktop: 128px = 64px + 64px.
+
+   Each section has independent padding-top and padding-bottom.
+   Change only the relevant property to adjust one section.
+   Example: padding-bottom: calc(var(--section-balanced-padding-y) + 16px);
+   Keep internal content margins separate.
 ========================================= */
 
 :root {
   --section-padding-y: clamp(56px, 6vw, 88px);
+  --section-compact-padding-y: 32px;
   --section-padding-x: clamp(20px, 3vw, 40px);
   --section-content-gap: clamp(32px, 4vw, 48px);
+  --section-gap-y: calc(var(--section-padding-y) + var(--section-compact-padding-y));
+  --section-balanced-padding-y: calc(var(--section-gap-y) / 2);
 }
 
-/* Standard homepage sections */
+@media (min-width: 768px) {
+  :root {
+    --section-compact-padding-y: 40px;
+  }
+}
 
-.brizo-home :is(
-  #about,
-  #rooms,
-  #nearby,
-  #reviews,
-  #faq,
-  #contact-preview
-) {
-  padding-block: var(--section-padding-y);
+/* 01 — About: the hero has no bottom padding. */
+:is(.brizo-home, main:has(.brizo-hero)) #about {
+  padding-top: var(--section-gap-y);
+  padding-bottom: var(--section-balanced-padding-y);
   padding-inline: var(--section-padding-x);
 }
 
-/* Amenities: retain full-width slider */
-
-.brizo-home #amenities {
-  padding-block: var(--section-padding-y);
+/* 02 — Rooms */
+:is(.brizo-home, main:has(.brizo-hero)) #rooms {
+  padding-top: var(--section-balanced-padding-y);
+  padding-bottom: var(--section-balanced-padding-y);
+  padding-inline: var(--section-padding-x);
 }
 
-/* Avoid excessive gaps between white sections */
-
-.brizo-home :is(
-  #nearby,
-  #reviews,
-  #faq
-) {
-  padding-bottom: calc(var(--section-padding-y) / 2);
+/* 03 — Hotel Amenities */
+:is(.brizo-home, main:has(.brizo-hero)) #amenities {
+  padding-top: var(--section-balanced-padding-y);
+  padding-bottom: var(--section-gap-y);
 }
 
-.brizo-home :is(
-  #reviews,
-  #faq,
-  #contact-preview
-) {
-  padding-top: calc(var(--section-padding-y) / 2);
+/* 04 — Beaches near the hotel */
+:is(.brizo-home, main:has(.brizo-hero)) #beaches {
+  padding-top: var(--section-balanced-padding-y);
+  padding-bottom: var(--section-balanced-padding-y);
 }
 
-/* Consistent heading-to-content spacing */
+/* Optional standalone postcards section */
+:is(.brizo-home, main:has(.brizo-hero)) section.guest-postcards:not(#beaches *) {
+  padding-top: var(--section-balanced-padding-y);
+  padding-bottom: var(--section-balanced-padding-y);
+}
 
+/* 05 — Location and Nearby Activities */
+:is(.brizo-home, main:has(.brizo-hero)) #nearby {
+  padding-top: var(--section-gap-y);
+  padding-bottom: var(--section-balanced-padding-y);
+  padding-inline: var(--section-padding-x);
+}
+
+
+/* 06 — Guest Reviews, including the booking platform logos */
+:is(.brizo-home, main:has(.brizo-hero)) #reviews {
+  padding-top: var(--section-balanced-padding-y);
+  padding-bottom: var(--section-balanced-padding-y);
+  padding-inline: var(--section-padding-x);
+}
+
+/* 07 — Frequently Asked Questions */
+:is(.brizo-home, main:has(.brizo-hero)) #faq {
+  padding-top: var(--section-balanced-padding-y);
+  padding-bottom: calc(var(--section-balanced-padding-y) + 12px);
+  padding-inline: var(--section-padding-x);
+}
+
+/* 08 — Contact preview */
+:is(.brizo-home, main:has(.brizo-hero)) #contact-preview {
+  padding-top: var(--section-balanced-padding-y);
+  padding-bottom: 0;
+  padding-inline: var(--section-padding-x);
+}
+
+
+/* Internal heading-to-content spacing is separate from section gaps. */
 .brizo-section-content {
   margin-top: var(--section-content-gap);
 }
@@ -458,7 +442,7 @@ body :where(*):not(:where(
   margin-bottom: var(--section-content-gap);
 }
 
-/* FAQ: subheading font for questions, body font for their numbers. */
+/* FAQ: preserve existing control and number font families. */
 
 .brizo-home #faq h3 button {
   font-family: var(--font-body);
@@ -516,16 +500,16 @@ body :where(*):not(:where(
 }
 /* Island Postcards */
 .guest-postcards {
-  padding: 3.5rem 1.25rem 4rem;
+  padding-inline: 1.25rem;
+}
+
+.guest-postcards:not(:is(.brizo-home, main:has(.brizo-hero)) *) {
+  padding-block: 3.5rem 4rem;
 }
 
 .guest-postcards-heading {
   margin: 0 0 2.5rem;
   text-align: center;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.16;
-  font-weight: 400;
-  font-style: normal;
 }
 
 .guest-postcards-grid {
@@ -609,7 +593,10 @@ body :where(*):not(:where(
 
 @media (min-width: 768px) {
   .guest-postcards {
-    padding: 5rem 2.5rem 5.5rem;
+    padding-inline: 2.5rem;
+  }
+  .guest-postcards:not(:is(.brizo-home, main:has(.brizo-hero)) *) {
+    padding-block: 5rem 5.5rem;
   }
   .guest-postcards-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -903,50 +890,41 @@ body:has(.brizo-hero) .brizo-site-navbar .animated-button:focus-visible {
     margin-bottom: 16px;
   }
 
-  .brizo-hero-title {
-    max-width: 100%;
-    font-size: clamp(29px, 7.5vw, 42px);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-  }
+.brizo-hero-title {
+  max-width: 100%;
+  font-size: clamp(19px, 5.7vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
 
-  .brizo-hero-highlight {
-    margin-top: 8px;
-    font-size: clamp(34px, 8.5vw, 48px);
-    line-height: 1.1;
-  }
+.brizo-intro-title-line {
+  display: block;
+  white-space: nowrap;
+}
 
-  .brizo-hero-description {
-    max-width: 440px;
-    margin-top: 62px;
+ .brizo-hero-highlight {
+  margin-top: 16px;
+  font-size: clamp(34px, 8.5vw, 48px);
+  line-height: 1.1;
+}
 
-    font-size: 15px;
-    line-height: 1.6;
-    padding: 0 4px;
-  }
+.brizo-hero-description {
+  max-width: 440px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 0 4px;
+}
 
-
- /* Mobile sea illustrations */
 
 .brizo-seashell,
 .brizo-coral {
-  top: clamp(160px, 42vw, 200px);
-  width: clamp(40px, 11vw, 55px);
+  display: none;
 }
 
-.brizo-seashell {
-  left: 4px;
+.brizo-hero .brizo-hero-button {
+  margin-top: 22px;
 }
-
-.brizo-coral {
-  right: 4px;
-}
-
-  .brizo-hero .brizo-hero-button {
-    margin-top: 22px;
-    padding: 12px 27px;
-    font-size: 16px;
-  }
 
   /* Hide desktop gallery */
 
@@ -1248,5 +1226,107 @@ body:has(.brizo-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
   .brizo-google-icon {
     width: 18px;
     height: 18px;
+  }
+}
+#about .brizo-about-description {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+#about h2 {
+  font-size:24px;
+  font-weight: 450;
+}
+/* Consistent mobile CTA button sizes */
+@media (max-width: 767px) {
+  :is(a, button).animated-button:not(.brizo-hero *),
+  .brizo-hero .brizo-hero-button,
+  #nearby a.rounded-full,
+  button[type="submit"].rounded-full {
+    font-size: 14px;
+    padding: 10px 22px;
+    min-height: 44px;
+    line-height: 1.3;
+  }
+}
+/* Natural palm shadows — Rooms section corners */
+#rooms {
+  position: relative;
+  isolation: isolate;
+}
+
+#rooms::before,
+#rooms::after {
+  content: "";
+  position: absolute;
+  top: 0;
+
+  width: clamp(180px, 25vw, 420px);
+  height: clamp(160px, 20vw, 320px);
+
+  background-image: url("/images/rooms/palm-shadow.png");
+  background-size: 300% auto;
+  background-repeat: no-repeat;
+
+  filter: grayscale(1) brightness(1.08) contrast(1.15);
+  mix-blend-mode: multiply;
+  opacity: 0.65;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Left corner shadow */
+#rooms::before {
+  left: 0;
+  background-position: left top;
+ mask-image:
+  linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 25%,
+    #000 60%,
+    transparent 100%
+  ),
+  radial-gradient(
+    ellipse at top left,
+    #000 15%,
+    transparent 80%
+  );
+
+mask-composite: intersect;
+}
+
+/* Right corner — mirrored left shadow */
+#rooms::after {
+  right: 0;
+  left: auto;
+  background-position: left top;
+
+  transform: scaleX(-1);
+
+ mask-image:
+  linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 25%,
+    #000 60%,
+    transparent 100%
+  ),
+  radial-gradient(
+    ellipse at top left,
+    #000 15%,
+    transparent 80%
+  );
+
+mask-composite: intersect;
+}
+
+/* Hide corner shadows on mobile */
+@media (max-width: 767px) {
+  #rooms::before,
+  #rooms::after {
+    display: none;
   }
 }

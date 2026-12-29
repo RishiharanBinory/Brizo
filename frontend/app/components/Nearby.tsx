@@ -257,7 +257,7 @@ export default function Nearby() {
     <MotionConfig reducedMotion="user">
       <section
         id="nearby"
-        className="overflow-hidden bg-paper px-5 pb-4 pt-20 md:px-10 md:pb-6 md:pt-28"
+        className="overflow-hidden bg-paper"
       >
 
         {/* Section heading */}
@@ -358,34 +358,11 @@ export default function Nearby() {
             <p className="py-4 text-center text-[16px] text-navy/70">Tap an icon to see details</p>
           )}
         </div>
-
-        {/* Discover the southern coast */}
-
         <motion.div
           {...fadeIn}
           className="brizo-section-content mx-auto max-w-5xl"
         >
           <div className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
-
-            {/* Left side - Heading */}
-            <div className="text-center md:border-r md:border-[#B59A65]/40 md:py-2 md:pr-10 md:text-left">
-              <h3 className="font-display text-[34px] leading-[1.1] text-navy sm:text-[40px] md:text-[48px]">
-                Discover the
-                <br className="hidden md:block" />
-                {" "}southern coast.
-              </h3>
-            </div>
-
-            {/* Right side - Description */}
-            <div className="text-center md:text-left">
-              <p className="text-[15px] leading-[1.8] text-navy/75 md:text-[17px]">
-                Explore nearby beaches, coastal attractions,
-                local dining and memorable experiences during
-                your stay. Ask our team about hidden coastal
-                spots and local favourites.
-              </p>
-            </div>
-
           </div>
         </motion.div>
 
