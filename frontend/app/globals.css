@@ -254,7 +254,7 @@ body {
 /* Main page and section headings: one consistent responsive size.
    Use brizo-section-heading for a visual heading implemented as a span or p. */
 :is(h1, h2, .brizo-section-heading, .guest-postcards-heading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
-  font-family: var(--font-hero-serif, Georgia), serif;
+  font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: var(--brizo-heading-size);
   font-weight: 400;
   font-style: normal;
@@ -263,7 +263,7 @@ body {
 
 /* Card titles and subheadings retain a smaller hierarchy. */
 :is(h3, h4, h5, h6, .brizo-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
-  font-family: var(--font-hero-serif, Georgia), serif;
+  font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: var(--brizo-subheading-size);
   font-weight: 400;
   font-style: normal;
@@ -282,7 +282,7 @@ body {
 
 /* Keep the existing heading-family utilities for non-semantic titles. */
 :is(.font-heading, .font-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
-  font-family: var(--font-hero-serif, Georgia), serif;
+  font-family: var(--font-hero-sans, Arial), sans-serif;
 }
 
 /* Descriptive paragraphs use the exact hero description typography.
@@ -305,11 +305,19 @@ body {
 
 /* Preserve the existing font family of buttons and form controls.
    Only their button text size is changed below. */
-:is(button, input, select, textarea):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
-  font-family: var(--font-body);
-  font-style: normal;
+/* Consistent font family for all buttons */
+:is(
+  button,
+  .animated-button,
+  [role="button"],
+  a.rounded-full,
+  .brizo-button,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"]
+) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
 }
-
 /* Text buttons and CTA links match the hero description's responsive size.
    The hero CTA stays at its original 16px. Keep icons and flip animation. */
 :is(button, .animated-button, [role="button"], a.rounded-full, .brizo-button,
@@ -338,7 +346,7 @@ body :where(*):not(:where(
 
 /* These existing footer titles are visually headings but use p tags. */
 footer p.font-display {
-  font-family: var(--font-hero-serif, Georgia), serif;
+  font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: var(--brizo-heading-size);
   line-height: 1.15;
 }
@@ -1314,7 +1322,7 @@ body:has(.brizo-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
 
   filter: grayscale(1) brightness(1.08) contrast(1.15);
   mix-blend-mode: multiply;
-  opacity: 0.65;
+  opacity: 1;
 
   pointer-events: none;
   z-index: -1;

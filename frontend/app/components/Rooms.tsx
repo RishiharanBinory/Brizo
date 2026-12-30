@@ -218,14 +218,14 @@ function RoomDetails({ room }: { room: Room }) {
                 LKR {room.price.toLocaleString("en-LK")}
               </span>
 
-              <span className="ml-1 text-[14px] font-normal text-navy/60">
+              <span className="ml-1 text-[18px] font-normal text-navy/60">
                 / night
               </span>
             </p>
 
-            <p className="mt-1 text-[13px]  text-navy/60">
-              {PRICING_PERIOD}
-            </p>
+           <p className="brizo-meta mt-1 text-[18px] text-navy/60">
+            {PRICING_PERIOD}
+          </p>
           </div>
 
           {/* Booking button */}
