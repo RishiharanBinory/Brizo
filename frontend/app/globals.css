@@ -1100,7 +1100,7 @@ body :where(*):not(:where(
   line-height: 1.15;
   font-style: normal;
 
-  color: #000000;
+  color: #ffffff;
   text-shadow: none;
 }
 
@@ -1125,7 +1125,7 @@ body :where(*):not(:where(
   line-height: 1.7;
   font-style: normal;
   letter-spacing: 0.01em;
-  color: #000000;
+  color: #ffffff;
   text-shadow: none;
   
 }
@@ -1144,6 +1144,7 @@ body :where(*):not(:where(
   font-size: 16px;
   font-weight: 400;
   font-style: normal;
+  
 }
 
 @media (max-width: 767px) {
@@ -2408,20 +2409,19 @@ mask-composite: intersect;
   }
 }
 
+
 /* =========================================
-   CONTACT CTA — LIQUID COAST VIDEO
+   CONTACT CTA — CINEMATIC OCEAN
 ========================================= */
 
 #contact-preview .liquid-coast-card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #ffffff;
+  background: #063438;
 }
 
-/* =========================================
-   DESKTOP BACKGROUND VIDEO
-========================================= */
+/* Background video */
 
 #contact-preview .liquid-coast-video {
   position: absolute;
@@ -2433,86 +2433,54 @@ mask-composite: intersect;
   object-fit: cover;
   object-position: center;
 
-  filter: url("#cta-centre-blur");
-
   pointer-events: none;
   z-index: 0;
 }
 
-/* Hide mobile blur layer on desktop */
+/* Cinematic ocean overlay */
 
-#contact-preview .liquid-coast-mobile-blur {
-  display: none;
+#contact-preview .liquid-coast-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 35, 40, 0.52);
+
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Keep CTA content sharp */
+/* CTA content — no glass container */
 
 #contact-preview .liquid-coast-content {
   position: relative;
   z-index: 10;
-  color: #000000;
+
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-/* =========================================
-   MOBILE CTA — SOFT CENTRE BLUR
-========================================= */
+/* Mobile settings */
 
 @media (max-width: 767px) {
-
   #contact-preview .liquid-coast-video {
     object-position: center;
-    filter: none;
   }
 
-  #contact-preview .liquid-coast-mobile-blur {
-    display: block;
-    position: absolute;
-    inset: 0;
-
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 5;
-
-    mask-image: radial-gradient(
-      ellipse 85% 45% at 50% 45%,
-      #000 0%,
-      #000 40%,
-      rgba(0, 0, 0, 0.6) 65%,
-      transparent 100%
-    );
-
-    -webkit-mask-image: radial-gradient(
-      ellipse 85% 45% at 50% 45%,
-      #000 0%,
-      #000 40%,
-      rgba(0, 0, 0, 0.6) 65%,
-      transparent 100%
-    );
-  }
-
-  #contact-preview .liquid-coast-mobile-blur video {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    filter: blur(14px);
+  #contact-preview .liquid-coast-card::before {
+    background: rgba(0, 35, 40, 0.58);
   }
 }
 
-/* =========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================= */
+/* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  #contact-preview .liquid-coast-video,
-  #contact-preview .liquid-coast-mobile-blur {
+  #contact-preview .liquid-coast-video {
     display: none;
   }
-  
-  
 }
