@@ -210,18 +210,17 @@ body {
 .nearby-wrap .bp-pin { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; color: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); transition: transform .2s; }
 .nearby-wrap .bp-pin svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .nearby-wrap .bp-on .bp-pin { transform: scale(1.25); border-color: #13284a; }
-.nearby-wrap .bp-lb { position: absolute; white-space: nowrap; font: 400 12px/1 var(--font-body); color: #13284a; background: #fff; border-radius: 999px; padding: 5px 9px; box-shadow: 0 2px 8px rgba(0, 0, 0, .22); }
+.nearby-wrap .bp-lb { position: absolute; white-space: nowrap; color: #13284a; background: #fff; border-radius: 999px; padding: 5px 9px; box-shadow: 0 2px 8px rgba(0, 0, 0, .22); }
 .nearby-wrap .bp-on .bp-lb { background: #13284a; color: #fff; }
 .nearby-wrap .bp-card .bp-pin { width: 56px; height: 56px; flex: none; }
 .nearby-wrap .bp-card .bp-pin svg { width: 30px; height: 30px; }
 
 
-/* =========================================
-   GLOBAL CONTENT TYPOGRAPHY
-   Reuse the hero's existing font variables.
-   The hero and both intro containers are excluded.
-========================================= */
+/* HOMEPAGE TYPOGRAPHY — each section and text element is independent.
+   Font assets are shared; changing an individual rule here never changes another section.
+   Hero and intro typography remain in their original blocks below. */
 
+/* OTHER PAGES ONLY — fallback typography, excluded from independently styled sections. */
 body {
   --brizo-heading-size: 32px;
   --brizo-subheading-size: 22px;
@@ -253,7 +252,7 @@ body {
 
 /* Main page and section headings: one consistent responsive size.
    Use brizo-section-heading for a visual heading implemented as a span or p. */
-:is(h1, h2, .brizo-section-heading, .guest-postcards-heading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+:is(h1, h2, .brizo-section-heading, .guest-postcards-heading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: var(--brizo-heading-size);
   font-weight: 400;
@@ -262,7 +261,7 @@ body {
 }
 
 /* Card titles and subheadings retain a smaller hierarchy. */
-:is(h3, h4, h5, h6, .brizo-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+:is(h3, h4, h5, h6, .brizo-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: var(--brizo-subheading-size);
   font-weight: 400;
@@ -270,18 +269,8 @@ body {
   line-height: 1.2;
 }
 
-/* Room names */
-
-#rooms button .font-display,
-#rooms h3 {
-  font-family: var(--font-hero-sans, Arial), sans-serif;
-  font-size: var(--brizo-subheading-size);
-  font-weight: 400;
-  line-height: 1.2;
-}
-
 /* Keep the existing heading-family utilities for non-semantic titles. */
-:is(.font-heading, .font-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+:is(.font-heading, .font-subheading):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-family: var(--font-hero-sans, Arial), sans-serif;
 }
 
@@ -295,7 +284,7 @@ body {
   .uppercase, figcaption *, footer p.font-display,
   #rooms p:has(> .tabular-nums), #rooms p.text-\[13px\],
   #reviews p.text-\[13px\]
-)) {
+)):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: var(--brizo-copy-size);
   font-weight: 400;
@@ -315,19 +304,14 @@ body {
   input[type="submit"],
   input[type="button"],
   input[type="reset"]
-) {
+):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-family: var(--font-hero-sans, Arial), sans-serif;
 }
 /* Text buttons and CTA links match the hero description's responsive size.
    The hero CTA stays at its original 16px. Keep icons and flip animation. */
 :is(button, .animated-button, [role="button"], a.rounded-full, .brizo-button,
-    input[type="submit"], input[type="button"], input[type="reset"]):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+    input[type="submit"], input[type="button"], input[type="reset"]):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-size:16px;
-}
-
-/* FAQ question text has explicit Tailwind sizing inside the button. */
-#faq button[id^="faq-question-"] > .flex-1 {
-  font-size: var(--brizo-copy-size);
 }
 
 /* Keep the existing light, upright appearance outside the hero and intro. */
@@ -335,21 +319,978 @@ body :where(*):not(:where(
   .brizo-hero-intro, .brizo-hero-intro *,
   .brizo-new-intro, .brizo-new-intro *,
   .brizo-hero, .brizo-hero *
-)) {
+)):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-weight: 400;
   font-style: normal;
 }
 
-:is(.italic, em, i):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *) {
+:is(.italic, em, i):not(.brizo-hero *, .brizo-hero-intro *, .brizo-new-intro *):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) {
   font-style: normal;
 }
 
-/* These existing footer titles are visually headings but use p tags. */
+
+/* =========================================
+   01 — ABOUT US TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+#about {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#about h2 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 24px;
+  font-weight: 450;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+/* Main description */
+#about .brizo-about-description {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 400;
+  line-height: 1.4;
+  font-style: normal;
+}
+
+/* Statistics values */
+#about dd.font-display {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  font-style: normal;
+}
+
+/* Statistics labels */
+#about dd:not(.font-display) {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.375;
+  font-style: normal;
+}
+
+@media (min-width: 640px) {
+  #about dd.font-display { font-size: 44px; }
+  #about dd:not(.font-display) { font-size: 17px; }
+}
+
+@media (min-width: 768px) {
+  #about dd.font-display { font-size: 60px; }
+  #about dd:not(.font-display) { font-size: 18px; }
+}
+
+/* CTA button text */
+#about .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #about .animated-button { font-size: 14px; }
+}
+
+
+/* =========================================
+   02 — ROOMS TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+#rooms {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#rooms h2 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #rooms h2 { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  #rooms h2 { font-size: 48px; }
+}
+
+/* Section subtitle */
+#rooms .brizo-rooms-heading p {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #rooms .brizo-rooms-heading p { font-size: 15px; line-height: 1.6; }
+}
+
+/* Room selector name */
+#rooms button .font-display {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #rooms button .font-display { font-size: 24px; }
+}
+
+@media (min-width: 1024px) {
+  #rooms button .font-display { font-size: 28px; }
+}
+
+/* Selected room name */
+#rooms h3 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #rooms h3 { font-size: 24px; }
+}
+
+@media (min-width: 1024px) {
+  #rooms h3 { font-size: 28px; }
+}
+
+/* Room description */
+#rooms p:not(.brizo-rooms-heading p, :has(> .tabular-nums), :has(> .tabular-nums) + p, .brizo-meta, .brizo-price, .sr-only) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #rooms p:not(.brizo-rooms-heading p, :has(> .tabular-nums), :has(> .tabular-nums) + p, .brizo-meta, .brizo-price, .sr-only) { font-size: 15px; line-height: 1.6; }
+}
+
+/* Room selector guest capacity */
+#rooms button[aria-pressed] span[aria-label^="Capacity:"] {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Selected room guest capacity */
+#rooms div[aria-label^="Capacity:"] > span {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Room selector price */
+#rooms button[aria-pressed] .tabular-nums {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Room selector per-night label */
+#rooms button[aria-pressed] .tabular-nums > span {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: inherit;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #rooms button[aria-pressed] span[aria-label^="Capacity:"] { font-size: 18px; }
+  #rooms button[aria-pressed] .tabular-nums { font-size: 18px; }
+}
+
+/* Selected room price */
+#rooms p > .tabular-nums {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Selected room per-night label — change here independently */
+#rooms p:has(> .tabular-nums) > span:not(.tabular-nums) {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Selected room pricing period — change here independently */
+#rooms p:has(> .tabular-nums) + p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* CTA button text */
+#rooms .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #rooms .animated-button { font-size: 14px; }
+}
+
+/* Room gallery controls */
+#rooms button:not(.animated-button, [aria-pressed]) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* =========================================
+   03 — HOTEL AMENITIES TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+#amenities {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#amenities h2 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #amenities h2 { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  #amenities h2 { font-size: 48px; }
+}
+
+/* Amenity card title */
+#amenities h3 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #amenities h3 { font-size: 24px; }
+}
+
+@media (min-width: 1024px) {
+  #amenities h3 { font-size: 28px; }
+}
+
+/* Amenity card description */
+#amenities p {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #amenities p { font-size: 15px; line-height: 1.6; }
+}
+
+/* CTA button text */
+#amenities .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #amenities .animated-button { font-size: 14px; }
+}
+
+/* Carousel controls */
+#amenities button:not(.animated-button) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* =========================================
+   04 — BEACHES TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+#beaches {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#beaches h2:not(.guest-postcards-heading) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #beaches h2:not(.guest-postcards-heading) { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  #beaches h2:not(.guest-postcards-heading) { font-size: 48px; }
+}
+
+/* Beach card name */
+#beaches h3 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #beaches h3 { font-size: 24px; }
+}
+
+@media (min-width: 1024px) {
+  #beaches h3 { font-size: 28px; }
+}
+
+/* Beach descriptions */
+#beaches p:not(.guest-postcard-label, .guest-postcards-heading) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #beaches p:not(.guest-postcard-label, .guest-postcards-heading) { font-size: 15px; line-height: 1.6; }
+}
+
+/* CTA button text */
+#beaches .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #beaches .animated-button { font-size: 14px; }
+}
+
+
+/* =========================================
+   05 — ISLAND POSTCARDS TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+.guest-postcards {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+.guest-postcards .guest-postcards-heading {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  .guest-postcards .guest-postcards-heading { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  .guest-postcards .guest-postcards-heading { font-size: 48px; }
+}
+
+/* Postcard label */
+.guest-postcards .guest-postcard-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.3;
+  font-style: normal;
+}
+
+
+/* =========================================
+   06 — LOCATION AND NEARBY ACTIVITIES TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+#nearby {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#nearby h2 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #nearby h2 { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  #nearby h2 { font-size: 48px; }
+}
+
+/* Activity card title */
+#nearby .bp-card h3 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #nearby .bp-card h3 { font-size: 24px; }
+}
+
+@media (min-width: 1024px) {
+  #nearby .bp-card h3 { font-size: 28px; }
+}
+
+/* Activity description */
+#nearby .bp-card p:not(.uppercase) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #nearby .bp-card p:not(.uppercase) { font-size: 15px; line-height: 1.6; }
+}
+
+/* Activity category */
+#nearby .bp-card p.uppercase {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Activity distance */
+#nearby .bp-card span.font-bold {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Map instruction */
+#nearby .nearby-wrap > p {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #nearby .nearby-wrap > p { font-size: 15px; line-height: 1.6; }
+}
+
+/* Map filter buttons */
+#nearby button[aria-pressed] {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Map close button */
+#nearby button[aria-label="Close"] {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* CTA button text */
+#nearby a.rounded-full {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #nearby a.rounded-full { font-size: 14px; }
+}
+
+/* CTA button text */
+#nearby .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #nearby .animated-button { font-size: 14px; }
+}
+
+/* Map label on other pages */
+.nearby-wrap:not(#nearby *) .bp-lb { font: 400 12px/1 var(--font-body); }
+
+/* Map pin label */
+#nearby .bp-lb {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  font-style: normal;
+}
+
+
+/* =========================================
+   07 — GUEST REVIEWS TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+#reviews {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#reviews h2 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #reviews h2 { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  #reviews h2 { font-size: 48px; }
+}
+
+/* Review description */
+#reviews article p {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #reviews article p { font-size: 15px; line-height: 1.6; }
+}
+
+/* Read more / Read less (component inline font: inherit must be removed to change independently) */
+#reviews button[aria-controls^="review-text-"] {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #reviews button[aria-controls^="review-text-"] { font-size: 15px; line-height: 1.6; }
+}
+
+/* Guest name */
+#reviews article .min-w-0 > span:first-child {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Review source */
+#reviews article .min-w-0 > span:nth-child(2) {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Booking-strip heading */
+#reviews [aria-label="Find Brizo Paradiso on these platforms"] > p {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #reviews [aria-label="Find Brizo Paradiso on these platforms"] > p { font-size: 15px; line-height: 1.6; }
+}
+
+/* Booking platform rating / label */
+#reviews [aria-label="Find Brizo Paradiso on these platforms"] a > span {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #reviews [aria-label="Find Brizo Paradiso on these platforms"] a > span { font-size: 16px; }
+}
+
+/* CTA button text */
+#reviews .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #reviews .animated-button { font-size: 14px; }
+}
+
+
+/* =========================================
+   08 — FAQ TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+#faq {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#faq h2 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #faq h2 { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  #faq h2 { font-size: 48px; }
+}
+
+/* Question number */
+#faq button[id^="faq-question-"] > span:first-child {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #faq button[id^="faq-question-"] > span:first-child { font-size: 15px; }
+}
+
+/* Question */
+#faq button[id^="faq-question-"] > .flex-1 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.625;
+  font-style: normal;
+}
+
+/* Answer */
+#faq [id^="faq-answer-"] p {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  font-style: normal;
+}
+
+/* Contact link inside answer */
+#faq [id^="faq-answer-"] p a {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: inherit;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  #faq button[id^="faq-question-"] > .flex-1 { font-size: 18px; }
+  #faq [id^="faq-answer-"] p { font-size: 18px; }
+  #faq [id^="faq-answer-"] p a { font-size: 18px; }
+}
+
+
+/* =========================================
+   09 — CONTACT PREVIEW TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family */
+#contact-preview {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Section heading */
+#contact-preview h2 {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  font-style: normal;
+
+  color: #05243d;
+  text-shadow: none;
+}
+
+@media (min-width: 768px) {
+  #contact-preview h2 {
+    font-size: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #contact-preview h2 {
+    font-size: 48px;
+  }
+}
+
+/* Contact description */
+#contact-preview p {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(19px, 1.2vw, 22px);
+  font-weight: 600;
+  line-height: 1.55;
+  font-style: normal;
+
+ color: #05243d;
+  text-shadow: none;
+}
+
+@media (max-width: 767px) {
+  #contact-preview p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+/* CTA button text */
+#contact-preview .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  #contact-preview .animated-button {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================
+   10 — FOOTER TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+footer {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Hotel name */
 footer p.font-display {
   font-family: var(--font-hero-sans, Arial), sans-serif;
-  font-size: var(--brizo-heading-size);
+  font-size: 32px;
+  font-weight: 400;
   line-height: 1.15;
+  font-style: normal;
 }
+
+@media (min-width: 768px) {
+  footer p.font-display { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  footer p.font-display { font-size: 48px; }
+}
+
+/* Hotel description */
+footer p:not(.font-display, .font-semibold) {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  footer p:not(.font-display, .font-semibold) { font-size: 15px; line-height: 1.6; }
+}
+
+/* Column heading */
+footer p.font-semibold {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  footer p.font-semibold { font-size: 15px; line-height: 1.6; }
+}
+
+/* Navigation links */
+footer ul a {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Copyright and address */
+footer > div:last-child > span {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  footer ul a { font-size: 17px; }
+  footer > div:last-child > span { font-size: 15px; }
+}
+
+
+/* =========================================
+   11 — NAVBAR TYPOGRAPHY
+========================================= */
+
+/* Default inherited text family for this section only */
+.brizo-site-navbar {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Hotel name */
+.brizo-site-navbar a:has(> img) div > span:first-child {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  font-style: normal;
+}
+
+/* Hotel location */
+.brizo-site-navbar a:has(> img) div > span:nth-child(2) {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.25;
+  font-style: normal;
+}
+
+@media (min-width: 640px) {
+  .brizo-site-navbar a:has(> img) div > span:first-child { font-size: 19px; }
+  .brizo-site-navbar a:has(> img) div > span:nth-child(2) { font-size: 12px; }
+}
+
+@media (min-width: 1024px) {
+  .brizo-site-navbar a:has(> img) div > span:first-child { font-size: 22px; }
+  .brizo-site-navbar a:has(> img) div > span:nth-child(2) { font-size: 14px; }
+}
+
+/* Desktop navigation links */
+.brizo-site-navbar nav:not(#mobile-navigation) a {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Mobile navigation links */
+.brizo-site-navbar #mobile-navigation a {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* CTA button text */
+.brizo-site-navbar .animated-button {
+  font-family: var(--font-hero-sans, Arial), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  .brizo-site-navbar .animated-button { font-size: 14px; }
+}
+
 
 /* =========================================
    HOMEPAGE SECTION SPACING — INDIVIDUAL CONTROLS
@@ -449,17 +1390,6 @@ footer p.font-display {
 .brizo-heading-spacing {
   margin-bottom: var(--section-content-gap);
 }
-
-/* FAQ: preserve existing control and number font families. */
-
-.brizo-home #faq h3 button {
-  font-family: var(--font-body);
-}
-
-.brizo-home #faq h3 button > .font-semibold {
-  font-family: var(--font-subheading);
-}
-
 
 /* =========================================
    ONE-TIME SCROLL REVEAL ANIMATION
@@ -593,10 +1523,7 @@ footer p.font-display {
   padding: 0.25rem;
   text-align: center;
   text-wrap: balance;
-  font-size: clamp(0.95rem, 2vw, 1.35rem);
-  line-height: 1.3;
-  font-weight: 400;
-  font-style: normal;
+
 }
 
 @media (min-width: 768px) {
@@ -1279,27 +2206,21 @@ body:has(.brizo-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
     height: 18px;
   }
 }
-#about .brizo-about-description {
-  font-family: var(--font-hero-sans, Arial), sans-serif;
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 400;
-  line-height: 1.4;
-}
-#about h2 {
-  font-size:24px;
-  font-weight: 450;
-}
 /* Consistent mobile CTA button sizes */
 @media (max-width: 767px) {
   :is(a, button).animated-button:not(.brizo-hero *),
   .brizo-hero .brizo-hero-button,
   #nearby a.rounded-full,
   button[type="submit"].rounded-full {
-    font-size: 14px;
     padding: 10px 22px;
     min-height: 44px;
     line-height: 1.3;
   }
+}
+@media (max-width: 767px) {
+  .brizo-hero .brizo-hero-button { font-size: 14px; }
+  :is(a, button).animated-button:not(.brizo-hero *):not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)),
+  button[type="submit"].rounded-full:not(:where(#about, #about *, #rooms, #rooms *, #amenities, #amenities *, #beaches, #beaches *, #nearby, #nearby *, #reviews, #reviews *, #faq, #faq *, #contact-preview, #contact-preview *, .guest-postcards, .guest-postcards *, footer, footer *, .brizo-site-navbar, .brizo-site-navbar *)) { font-size: 14px; }
 }
 /* Natural palm shadows — Rooms section corners */
 #rooms {
@@ -1320,9 +2241,9 @@ body:has(.brizo-hero[data-intro-phase="reveal"]) .brizo-site-navbar {
   background-size: 300% auto;
   background-repeat: no-repeat;
 
-  filter: grayscale(1) brightness(1.08) contrast(1.15);
+  filter: grayscale(1) brightness(1.00) contrast(1.15);
   mix-blend-mode: multiply;
-  opacity: 1;
+  opacity: 0.85;
 
   pointer-events: none;
   z-index: -1;
@@ -1380,4 +2301,191 @@ mask-composite: intersect;
   #rooms::after {
     display: none;
   }
+}
+
+
+/* =========================================
+   LOCATION & NEARBY — PANDANUS SHADOW
+========================================= */
+
+#nearby {
+  position: relative;
+  isolation: auto;
+  overflow: visible;
+}
+
+#nearby::before,
+#nearby::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+
+  width: 100%;
+  height: clamp(350px, 38vw, 650px);
+
+  background-image: url("/images/nearby/pandanus-shadow.png");
+
+  /* Adjust shadow image size here */
+  background-size: 65% 65%;
+
+  background-repeat: no-repeat;
+
+  opacity: 0.40;
+  mix-blend-mode: multiply;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Left corner */
+
+#nearby::before {
+  background-position: left top;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 15%,
+      #000 50%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 18%,
+      transparent 32%
+    );
+
+  mask-composite: intersect;
+}
+
+/* Right corner */
+
+#nearby::after {
+  background-position: right top;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 15%,
+      #000 50%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to left,
+      #000 0%,
+      #000 18%,
+      transparent 32%
+    );
+
+  mask-composite: intersect;
+}
+
+/* Keep existing content above the shadow */
+
+#nearby > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile Pandanus shadow */
+
+@media (max-width: 767px) {
+  #nearby::before,
+  #nearby::after {
+    top: -35px;
+    height: 280px;
+    background-size: 65% 65%;
+    opacity: 0.40;
+  }
+}
+
+
+
+
+/* =========================================
+   CONTACT CTA — LIQUID COAST VIDEO
+========================================= */
+
+#contact-preview .liquid-coast-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Video background */
+
+#contact-preview .liquid-coast-video {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* CTA content */
+
+#contact-preview .liquid-coast-content {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+}
+
+/* Mobile video */
+
+@media (max-width: 767px) {
+  #contact-preview .liquid-coast-video {
+    object-position: center;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #contact-preview .liquid-coast-video {
+    display: none;
+  }
+  /* Soft contrast behind CTA content */
+
+/* Dark overlay behind the CTA text */
+
+#contact-preview .liquid-coast-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 20, 40, 0.75) 0%,
+    rgba(0, 20, 40, 0.65) 35%,
+    rgba(0, 20, 40, 0.20) 65%,
+    transparent 90%
+  );
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Background video layer */
+
+#contact-preview .liquid-coast-video {
+  z-index: 0;
+}
+
+/* Content layer */
+
+#contact-preview .liquid-coast-content {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+}
 }

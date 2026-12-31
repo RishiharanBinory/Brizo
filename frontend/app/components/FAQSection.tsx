@@ -120,7 +120,7 @@ export default function FAQSection() {
                     </span>
 
                     {/* Question text */}
-                    <span className="flex-1 text-[17px] font-semibold leading-relaxed text-navy md:text-[20px]">
+                    <span className="flex-1 text-[18px] font-bold leading-relaxed text-navy md:text-[22px]">
                       {faq.question}
                     </span>
 
@@ -169,8 +169,8 @@ export default function FAQSection() {
                         }}
                         className="overflow-hidden"
                       >
-                       <p className="max-w-3xl whitespace-pre-line pb-7 pl-10 pr-3 text-[15px] leading-[1.8] text-navy/70 md:pb-9 md:pl-14 md:pr-16 md:text-[17px]">
-                        {faq.answer}
+                      <p className="brizo-faq-answer max-w-3xl whitespace-pre-line pb-7 pl-10 pr-3 text-[16px] font-medium leading-[1.8] text-navy/70 md:pb-9 md:pl-14 md:pr-16 md:text-[19px]">
+                      {faq.answer}
 
                         {faq.contactLink && (
                             <>
