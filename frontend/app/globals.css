@@ -1084,6 +1084,7 @@ body :where(*):not(:where(
 ========================================= */
 
 /* Default inherited text family */
+
 #contact-preview {
   font-family: var(--font-body);
   font-weight: 400;
@@ -1091,14 +1092,15 @@ body :where(*):not(:where(
 }
 
 /* Section heading */
+
 #contact-preview h2 {
   font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: 32px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.15;
   font-style: normal;
 
-  color: #05243d;
+  color: #000000;
   text-shadow: none;
 }
 
@@ -1114,26 +1116,29 @@ body :where(*):not(:where(
   }
 }
 
+
 /* Contact description */
 #contact-preview p {
   font-family: var(--font-hero-sans, Arial), sans-serif;
-  font-size: clamp(19px, 1.2vw, 22px);
-  font-weight: 600;
-  line-height: 1.55;
+  font-size: clamp(17px, 1.2vw, 19px);
+  font-weight: 500;
+  line-height: 1.7;
   font-style: normal;
-
- color: #05243d;
+  letter-spacing: 0.01em;
+  color: #000000;
   text-shadow: none;
+  
 }
 
 @media (max-width: 767px) {
   #contact-preview p {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
   }
 }
 
 /* CTA button text */
+
 #contact-preview .animated-button {
   font-family: var(--font-hero-sans, Arial), sans-serif;
   font-size: 16px;
@@ -2403,9 +2408,6 @@ mask-composite: intersect;
   }
 }
 
-
-
-
 /* =========================================
    CONTACT CTA — LIQUID COAST VIDEO
 ========================================= */
@@ -2417,7 +2419,9 @@ mask-composite: intersect;
   background: #ffffff;
 }
 
-/* Video background */
+/* =========================================
+   DESKTOP BACKGROUND VIDEO
+========================================= */
 
 #contact-preview .liquid-coast-video {
   position: absolute;
@@ -2429,63 +2433,86 @@ mask-composite: intersect;
   object-fit: cover;
   object-position: center;
 
+  filter: url("#cta-centre-blur");
+
   pointer-events: none;
   z-index: 0;
 }
 
-/* CTA content */
+/* Hide mobile blur layer on desktop */
+
+#contact-preview .liquid-coast-mobile-blur {
+  display: none;
+}
+
+/* Keep CTA content sharp */
 
 #contact-preview .liquid-coast-content {
   position: relative;
   z-index: 10;
-  color: #ffffff;
+  color: #000000;
 }
 
-/* Mobile video */
+/* =========================================
+   MOBILE CTA — SOFT CENTRE BLUR
+========================================= */
 
 @media (max-width: 767px) {
+
   #contact-preview .liquid-coast-video {
     object-position: center;
+    filter: none;
+  }
+
+  #contact-preview .liquid-coast-mobile-blur {
+    display: block;
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+
+    mask-image: radial-gradient(
+      ellipse 85% 45% at 50% 45%,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, 0.6) 65%,
+      transparent 100%
+    );
+
+    -webkit-mask-image: radial-gradient(
+      ellipse 85% 45% at 50% 45%,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, 0.6) 65%,
+      transparent 100%
+    );
+  }
+
+  #contact-preview .liquid-coast-mobile-blur video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: blur(14px);
   }
 }
 
-/* Reduced motion accessibility */
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  #contact-preview .liquid-coast-video {
+  #contact-preview .liquid-coast-video,
+  #contact-preview .liquid-coast-mobile-blur {
     display: none;
   }
-  /* Soft contrast behind CTA content */
-
-/* Dark overlay behind the CTA text */
-
-#contact-preview .liquid-coast-overlay {
-  position: absolute;
-  inset: 0;
-
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 20, 40, 0.75) 0%,
-    rgba(0, 20, 40, 0.65) 35%,
-    rgba(0, 20, 40, 0.20) 65%,
-    transparent 90%
-  );
-
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Background video layer */
-
-#contact-preview .liquid-coast-video {
-  z-index: 0;
-}
-
-/* Content layer */
-
-#contact-preview .liquid-coast-content {
-  position: relative;
-  z-index: 10;
-  color: #ffffff;
-}
+  
+  
 }

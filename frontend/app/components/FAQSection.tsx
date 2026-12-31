@@ -87,7 +87,7 @@ export default function FAQSection() {
         <h2 className="font-display text-[38px] leading-[1.12] text-navy sm:text-[48px] md:text-[58px]">
             Things to know
             <br className="hidden sm:block" />
-            {" "}before your stay.
+            {" "}before your stay
         </h2>
         </div>
 
